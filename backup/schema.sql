@@ -478,6 +478,31 @@ CREATE TABLE IF NOT EXISTS "public"."definitions" (
 ALTER TABLE "public"."definitions" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."feedback" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "user_id" "uuid",
+    "kind" "text" NOT NULL,
+    "choice" "text",
+    "message" "text",
+    "source" "text" DEFAULT 'more'::"text" NOT NULL,
+    "active_days" integer,
+    "app_version" "text",
+    "platform" "text",
+    "handled" boolean DEFAULT false NOT NULL,
+    CONSTRAINT "feedback_app_version_check" CHECK (("char_length"("app_version") <= 50)),
+    CONSTRAINT "feedback_check" CHECK ((("choice" IS NOT NULL) OR (COALESCE("char_length"(TRIM(BOTH FROM "message")), 0) > 0))),
+    CONSTRAINT "feedback_choice_check" CHECK (("char_length"("choice") <= 100)),
+    CONSTRAINT "feedback_kind_check" CHECK (("kind" = ANY (ARRAY['next_feature'::"text", 'bug'::"text", 'idea'::"text", 'other'::"text"]))),
+    CONSTRAINT "feedback_message_check" CHECK (("char_length"("message") <= 4000)),
+    CONSTRAINT "feedback_platform_check" CHECK (("char_length"("platform") <= 20)),
+    CONSTRAINT "feedback_source_check" CHECK (("source" = ANY (ARRAY['round_end'::"text", 'more'::"text"])))
+);
+
+
+ALTER TABLE "public"."feedback" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."knowledge_levels" (
     "id" smallint NOT NULL,
     "name" "text" NOT NULL,
@@ -925,6 +950,11 @@ ALTER TABLE ONLY "public"."definitions"
 
 
 
+ALTER TABLE ONLY "public"."feedback"
+    ADD CONSTRAINT "feedback_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."knowledge_levels"
     ADD CONSTRAINT "knowledge_levels_name_key" UNIQUE ("name");
 
@@ -1109,6 +1139,10 @@ CREATE INDEX "definition_relations_related_definition_id_idx" ON "public"."defin
 
 
 
+CREATE INDEX "feedback_created_idx" ON "public"."feedback" USING "btree" ("created_at" DESC);
+
+
+
 CREATE INDEX "idx_definitions_word" ON "public"."definitions" USING "btree" ("word_id");
 
 
@@ -1237,6 +1271,11 @@ ALTER TABLE ONLY "public"."definition_relations"
 
 ALTER TABLE ONLY "public"."definitions"
     ADD CONSTRAINT "definitions_word_id_fkey" FOREIGN KEY ("word_id") REFERENCES "public"."words"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."feedback"
+    ADD CONSTRAINT "feedback_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE SET NULL;
 
 
 
@@ -1569,6 +1608,25 @@ ALTER TABLE "public"."definitions" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "everyone can read voice choices" ON "public"."audio_voice_choices" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+ALTER TABLE "public"."feedback" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "feedback - admin select" ON "public"."feedback" FOR SELECT USING ((EXISTS ( SELECT 1
+   FROM "public"."users" "u"
+  WHERE (("u"."id" = "auth"."uid"()) AND "u"."is_admin"))));
+
+
+
+CREATE POLICY "feedback - admin update" ON "public"."feedback" FOR UPDATE USING ((EXISTS ( SELECT 1
+   FROM "public"."users" "u"
+  WHERE (("u"."id" = "auth"."uid"()) AND "u"."is_admin"))));
+
+
+
+CREATE POLICY "feedback - insert" ON "public"."feedback" FOR INSERT TO "authenticated", "anon" WITH CHECK ((("user_id" IS NULL) OR ("user_id" = "auth"."uid"())));
 
 
 
@@ -2194,6 +2252,12 @@ GRANT ALL ON TABLE "public"."definition_relations" TO "service_role";
 GRANT ALL ON TABLE "public"."definitions" TO "anon";
 GRANT ALL ON TABLE "public"."definitions" TO "authenticated";
 GRANT ALL ON TABLE "public"."definitions" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."feedback" TO "anon";
+GRANT ALL ON TABLE "public"."feedback" TO "authenticated";
+GRANT ALL ON TABLE "public"."feedback" TO "service_role";
 
 
 
