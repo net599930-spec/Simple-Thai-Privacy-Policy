@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict SwcZ6PtEP8KMiAJbeU7VuhFkuEPdhR7Vd5Nq1QxAtDgLenzAzFjmECXn8eGYIHO
+-- \restrict ntpyYLtineprpQ7nbBJFl9MDQTyVqHxIO0GIgTHcPh8h4vwCjC4BNc0jkLUYcHy
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12
@@ -3372,6 +3372,7 @@ b6b14855-6e90-4bf1-a92b-5c27fcc383f8	star.stary028@gmail.com	Star	2026-12-17 02:
 COPY "public"."feedback" ("id", "created_at", "user_id", "kind", "choice", "message", "source", "active_days", "app_version", "platform", "handled") FROM stdin;
 2c50863b-237d-4f99-b789-72d88e5c3119	2026-12-14 10:54:42.269554+00	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	idea	\N	This is a test	more	10	1.1.2 (9)	android	t
 489a2266-ac23-4df7-8584-6a22fb654e95	2026-12-14 11:18:17.871867+00	\N	next_feature	own_words	\N	round_end	0	1.1.2 (9)	android	f
+2abde2bd-fc64-4826-8a79-16fcde5fa6d3	2026-12-19 00:12:43.033453+00	\N	next_feature	more_units	\N	round_end	16	1.2.0 (10)	android	f
 \.
 
 
@@ -14575,6 +14576,6 @@ SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 700, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict SwcZ6PtEP8KMiAJbeU7VuhFkuEPdhR7Vd5Nq1QxAtDgLenzAzFjmECXn8eGYIHO
+-- \unrestrict ntpyYLtineprpQ7nbBJFl9MDQTyVqHxIO0GIgTHcPh8h4vwCjC4BNc0jkLUYcHy
 
 RESET ALL;
