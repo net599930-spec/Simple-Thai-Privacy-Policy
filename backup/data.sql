@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict gnBLkcEnM9GG3f5KPeExqsqYTUxTjEOOxvoUi1nVlu6FNQuEEqmoAHpxrf66Dr1
+-- \restrict NGjql2sfAO2kmweNJkWmJjZ8i4T05Qe0QLe9gZIjFRvaKIOO2qUvDyX9O27Nlwc
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12
@@ -81,6 +81,7 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	2b645b06-8f0f-460a-a5ed-351a21396cca	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:16:02.879629+00	{}	{}	\N	2026-08-11 20:16:02.739722+00	2026-08-11 20:16:02.921491+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	09b1cc4a-f01d-4d65-b4b4-df31801b16ba	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:20:42.522149+00	{}	{}	\N	2026-08-11 20:20:42.498003+00	2026-08-11 20:20:42.531403+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	9bef0cde-6915-43cb-a0d7-37b590f7f151	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:44:58.316597+00	{}	{}	\N	2026-08-11 20:44:58.285915+00	2026-08-11 20:44:58.339723+00	\N	\N			\N		0	\N		\N	f	\N	t
+00000000-0000-0000-0000-000000000000	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	authenticated	authenticated	net599930@gmail.com	$2a$06$Eo8NC9VMIANJrrEqeyeSPOFAl/lzl0SD3dceo7c2xrhPDOWBeL5Ei	2026-08-11 17:19:49.844626+00	\N		\N		2026-08-13 17:01:15.014302+00			\N	2026-12-19 19:17:56.468789+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "106277885919894158810", "name": "Net", "email": "net599930@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "full_name": "Net", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "provider_id": "106277885919894158810", "email_verified": true, "phone_verified": false}	\N	2026-08-11 17:19:49.813218+00	2026-12-20 23:52:23.038154+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	687cbee6-3f81-49a1-9915-c7babd17b096	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-21 13:16:29.028963+00	{}	{}	\N	2026-08-21 13:16:28.944984+00	2026-08-21 19:36:42.493639+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	46fae9b4-ed74-4139-ba79-c207e73da2fb	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 21:12:21.989447+00	{}	{}	\N	2026-08-11 21:12:21.945509+00	2026-08-11 21:12:22.007931+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	40ac697c-48ff-4f3a-b479-0e8c6d6ea3a0	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:55:25.739898+00	{}	{}	\N	2026-08-11 20:55:25.704179+00	2026-08-12 04:29:18.058513+00	\N	\N			\N		0	\N		\N	f	\N	t
@@ -88,7 +89,6 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	f544881d-7515-4568-a8f0-bb620f4cec66	authenticated	authenticated	k.black000000@gmail.com	$2a$10$bDPVWR5ZaWsENLZXG/NHt.wBWS7oCrM95ZXESEQVHA4p/IR5TcKky	2026-08-11 20:53:22.112694+00	\N		\N		\N			2026-08-11 20:52:42.835465+00	2026-08-11 21:22:41.513734+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-08-11 20:51:57.589137+00	2026-08-11 21:22:41.536237+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	8acd1e7c-40e6-400c-8429-9a7ba473299c	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 21:30:06.225714+00	{}	{}	\N	2026-08-11 21:30:06.190124+00	2026-08-11 21:30:06.235212+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	90627bd1-c0d4-4034-b009-c59b570870da	authenticated	authenticated	varnelo317@gmail.com	\N	2026-11-11 11:44:53.72441+00	\N		\N		\N			\N	2026-11-11 11:44:53.73618+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "104074141603743544306", "name": "Varnelo", "email": "varnelo317@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "full_name": "Varnelo", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "provider_id": "104074141603743544306", "email_verified": true, "phone_verified": false}	\N	2026-11-11 11:44:53.66034+00	2026-11-29 14:03:23.858434+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	authenticated	authenticated	net599930@gmail.com	$2a$06$Eo8NC9VMIANJrrEqeyeSPOFAl/lzl0SD3dceo7c2xrhPDOWBeL5Ei	2026-08-11 17:19:49.844626+00	\N		\N		2026-08-13 17:01:15.014302+00			\N	2026-12-19 19:17:56.468789+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "106277885919894158810", "name": "Net", "email": "net599930@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "full_name": "Net", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "provider_id": "106277885919894158810", "email_verified": true, "phone_verified": false}	\N	2026-08-11 17:19:49.813218+00	2026-12-19 21:59:52.528358+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	b6b14855-6e90-4bf1-a92b-5c27fcc383f8	authenticated	authenticated	star.stary028@gmail.com	\N	2026-12-17 02:56:01.321835+00	\N		\N		\N			\N	2026-12-17 02:56:01.341084+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "107407112028514233989", "name": "Star", "email": "star.stary028@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "full_name": "Star", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "provider_id": "107407112028514233989", "email_verified": true, "phone_verified": false}	\N	2026-12-17 02:56:01.228454+00	2026-12-17 02:56:01.410279+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	215928c5-9268-4e42-9560-3426b3b63a41	authenticated	authenticated	nthings778@gmail.com	$2a$06$BfZDfPZd1lOkkahd9vvvdeS.bwV1KdAtOICA7pIgsKBQqbKCRqw5q	2026-08-13 16:34:33.402592+00	\N		\N		\N			\N	2026-11-09 18:02:57.267591+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	\N	2026-08-13 16:34:33.366996+00	2026-11-09 20:58:59.059593+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	74c3ff16-f356-4a1d-8476-79a04cdc3940	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-10-04 11:16:31.916176+00	{}	{}	\N	2026-10-04 11:16:31.877953+00	2026-10-04 11:16:31.923674+00	\N	\N			\N		0	\N		\N	f	\N	t
@@ -237,7 +237,7 @@ d7aaebbd-7a25-4598-8ea8-8f15fc094e73	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-1
 22be6552-051a-43a2-9b49-b2eba8695d7f	90627bd1-c0d4-4034-b009-c59b570870da	2026-11-11 11:44:53.740276+00	2026-11-29 14:03:23.882015+00	\N	aal1	\N	2026-11-29 14:03:23.881872	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 6d08df44-79df-4cfd-ba22-5599cb36d02b	6b4f0435-3591-47f5-9d31-54781f3cae7a	2026-12-12 15:00:38.625052+00	2026-12-12 17:05:08.124578+00	\N	aal1	\N	2026-12-12 17:05:08.124462	Dart/3.12 (dart:io)	91.97.98.173	\N	\N	\N	\N	\N
 af889174-809e-4571-b9fa-2ad7d172d0c9	883acf3c-a9ec-4297-b1ec-dc036ac933bd	2026-12-14 12:33:45.347345+00	2026-12-14 12:33:45.347345+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	103.57.207.6	\N	\N	\N	\N	\N
-d621fb48-7f12-40d9-b829-c1221862c5e6	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-12-19 19:17:56.47053+00	2026-12-19 21:59:52.55068+00	\N	aal1	\N	2026-12-19 21:59:52.550545	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
+d621fb48-7f12-40d9-b829-c1221862c5e6	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-12-19 19:17:56.47053+00	2026-12-20 23:52:23.107045+00	\N	aal1	\N	2026-12-20 23:52:23.106897	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
 \.
 
 
@@ -925,7 +925,9 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	699	ynjhnaizs4hg	883acf3c-a9ec-4297-b1ec-dc036ac933bd	f	2026-12-14 12:33:45.370152+00	2026-12-14 12:33:45.370152+00	\N	af889174-809e-4571-b9fa-2ad7d172d0c9
 00000000-0000-0000-0000-000000000000	700	rx3v5cc6gney	b6b14855-6e90-4bf1-a92b-5c27fcc383f8	f	2026-12-17 02:56:01.371075+00	2026-12-17 02:56:01.371075+00	\N	525ae1df-e1e3-4065-8705-27e9c1c6e283
 00000000-0000-0000-0000-000000000000	701	fup5xlui7wef	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-19 19:17:56.494619+00	2026-12-19 21:59:52.483307+00	\N	d621fb48-7f12-40d9-b829-c1221862c5e6
-00000000-0000-0000-0000-000000000000	702	zhlg4jarkg32	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	f	2026-12-19 21:59:52.515232+00	2026-12-19 21:59:52.515232+00	fup5xlui7wef	d621fb48-7f12-40d9-b829-c1221862c5e6
+00000000-0000-0000-0000-000000000000	702	zhlg4jarkg32	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-19 21:59:52.515232+00	2026-12-20 08:41:18.756995+00	fup5xlui7wef	d621fb48-7f12-40d9-b829-c1221862c5e6
+00000000-0000-0000-0000-000000000000	703	fayn5ypnlrzh	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-20 08:41:18.78117+00	2026-12-20 23:52:22.984808+00	zhlg4jarkg32	d621fb48-7f12-40d9-b829-c1221862c5e6
+00000000-0000-0000-0000-000000000000	704	ivbiedrmauqj	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	f	2026-12-20 23:52:23.023846+00	2026-12-20 23:52:23.023846+00	fayn5ypnlrzh	d621fb48-7f12-40d9-b829-c1221862c5e6
 \.
 
 
@@ -14574,13 +14576,13 @@ COPY "storage"."vector_indexes" ("id", "name", "bucket_id", "data_type", "dimens
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 702, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 704, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict gnBLkcEnM9GG3f5KPeExqsqYTUxTjEOOxvoUi1nVlu6FNQuEEqmoAHpxrf66Dr1
+-- \unrestrict NGjql2sfAO2kmweNJkWmJjZ8i4T05Qe0QLe9gZIjFRvaKIOO2qUvDyX9O27Nlwc
 
 RESET ALL;
