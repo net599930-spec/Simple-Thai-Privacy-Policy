@@ -45,6 +45,47 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO 'public'
+    AS $$
+  update public.ai_lookup_usage
+    set count = greatest(count - 1, 0)
+    where user_id = p_user and day = (now() at time zone 'utc')::date;
+$$;
+
+
+ALTER FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public'
+    AS $$
+declare
+  v_count int;
+begin
+  insert into public.ai_lookup_usage as u (user_id, day, count)
+  values (p_user, (now() at time zone 'utc')::date, 1)
+  on conflict (user_id, day) do update
+    set count = u.count + 1
+    where u.count < p_limit
+  returning u.count into v_count;
+  if v_count is not null and v_count > p_limit then
+    -- (only possible with p_limit < 1)
+    update public.ai_lookup_usage
+      set count = count - 1
+      where user_id = p_user and day = (now() at time zone 'utc')::date;
+    return null;
+  end if;
+  return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."delete_tag"("p_tag_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO 'public'
@@ -152,6 +193,94 @@ $$;
 
 
 ALTER FUNCTION "public"."is_admin"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") RETURNS "uuid"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO 'public'
+    AS $$
+declare
+  v_user_word public.user_words;
+  v_word_id   uuid;
+  v_phonetic  text;
+begin
+  select * into v_user_word
+  from public.user_words
+  where id = p_user_word_id and user_id = auth.uid();
+  if not found then
+    return null;
+  end if;
+
+  select w.id, w.phonetic into v_word_id, v_phonetic
+  from public.words w
+  where w.thai = v_user_word.thai;
+  if v_word_id is null then
+    return null;
+  end if;
+
+  update public.user_definitions
+  set word_id = v_word_id,
+      user_word_id = null,
+      updated_at = now()
+  where user_word_id = v_user_word.id and user_id = auth.uid();
+
+  if v_user_word.phonetic is not null
+     and trim(v_user_word.phonetic) <> ''
+     and v_user_word.phonetic is distinct from v_phonetic then
+    insert into public.user_word_phonetics (user_id, word_id, phonetic)
+    values (auth.uid(), v_word_id, trim(v_user_word.phonetic))
+    on conflict (user_id, word_id) do nothing;
+  end if;
+
+  delete from public.user_words where id = v_user_word.id;
+
+  return v_word_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."popular_user_sentences"("p_limit" integer DEFAULT 100) RETURNS TABLE("thai" "text", "english" "text", "user_count" integer, "last_added_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO 'public'
+    AS $$
+  select us.thai,
+         min(us.english),
+         count(distinct us.user_id)::integer,
+         max(us.created_at)
+  from public.user_sentences us
+  where exists (select 1 from public.users u
+                where u.id = auth.uid() and u.is_admin)
+    and not exists (select 1 from public.sentences s where s.thai = us.thai)
+  group by us.thai
+  order by 3 desc, 4 desc
+  limit greatest(1, least(p_limit, 1000));
+$$;
+
+
+ALTER FUNCTION "public"."popular_user_sentences"("p_limit" integer) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."popular_user_words"("p_limit" integer DEFAULT 100) RETURNS TABLE("thai" "text", "user_count" integer, "last_added_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO 'public'
+    AS $$
+  select uw.thai,
+         count(distinct uw.user_id)::integer,
+         max(uw.created_at)
+  from public.user_words uw
+  where exists (select 1 from public.users u
+                where u.id = auth.uid() and u.is_admin)
+    and not exists (select 1 from public.words w where w.thai = uw.thai)
+  group by uw.thai
+  order by 2 desc, 3 desc
+  limit greatest(1, least(p_limit, 1000));
+$$;
+
+
+ALTER FUNCTION "public"."popular_user_words"("p_limit" integer) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."prevent_is_admin_self_elevation"() RETURNS "trigger"
@@ -411,6 +540,17 @@ SET default_tablespace = '';
 SET default_table_access_method = "heap";
 
 
+CREATE TABLE IF NOT EXISTS "public"."ai_lookup_usage" (
+    "user_id" "uuid" NOT NULL,
+    "day" "date" DEFAULT (("now"() AT TIME ZONE 'utc'::"text"))::"date" NOT NULL,
+    "count" integer DEFAULT 0 NOT NULL,
+    CONSTRAINT "ai_lookup_usage_count_check" CHECK (("count" >= 0))
+);
+
+
+ALTER TABLE "public"."ai_lookup_usage" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."app_config" (
     "id" boolean DEFAULT true NOT NULL,
     "premium_enabled" boolean DEFAULT false NOT NULL,
@@ -490,9 +630,11 @@ CREATE TABLE IF NOT EXISTS "public"."feedback" (
     "app_version" "text",
     "platform" "text",
     "handled" boolean DEFAULT false NOT NULL,
+    "contact_email" "text",
     CONSTRAINT "feedback_app_version_check" CHECK (("char_length"("app_version") <= 50)),
     CONSTRAINT "feedback_check" CHECK ((("choice" IS NOT NULL) OR (COALESCE("char_length"(TRIM(BOTH FROM "message")), 0) > 0))),
     CONSTRAINT "feedback_choice_check" CHECK (("char_length"("choice") <= 100)),
+    CONSTRAINT "feedback_contact_email_check" CHECK (("char_length"("contact_email") <= 254)),
     CONSTRAINT "feedback_kind_check" CHECK (("kind" = ANY (ARRAY['next_feature'::"text", 'bug'::"text", 'idea'::"text", 'other'::"text"]))),
     CONSTRAINT "feedback_message_check" CHECK (("char_length"("message") <= 4000)),
     CONSTRAINT "feedback_platform_check" CHECK (("char_length"("platform") <= 20)),
@@ -720,6 +862,33 @@ CREATE TABLE IF NOT EXISTS "public"."user_definition_knowledge" (
 ALTER TABLE "public"."user_definition_knowledge" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."user_definitions" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "word_id" "uuid",
+    "user_word_id" "uuid",
+    "english" "text" NOT NULL,
+    "part_of_speech" "text",
+    "notes" "text",
+    "position" integer,
+    "rating" smallint,
+    "review_count" integer DEFAULT 0 NOT NULL,
+    "last_reviewed_at" timestamp with time zone,
+    "bookmarked" boolean DEFAULT false NOT NULL,
+    "bookmarked_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "user_definitions_check" CHECK ((("word_id" IS NULL) <> ("user_word_id" IS NULL))),
+    CONSTRAINT "user_definitions_english_check" CHECK ((("char_length"(TRIM(BOTH FROM "english")) >= 1) AND ("char_length"(TRIM(BOTH FROM "english")) <= 500))),
+    CONSTRAINT "user_definitions_notes_check" CHECK (("char_length"("notes") <= 2000)),
+    CONSTRAINT "user_definitions_part_of_speech_check" CHECK (("char_length"("part_of_speech") <= 50)),
+    CONSTRAINT "user_definitions_review_count_check" CHECK (("review_count" >= 0))
+);
+
+
+ALTER TABLE "public"."user_definitions" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."user_entitlements" (
     "user_id" "uuid" NOT NULL,
     "entitlement" "text" DEFAULT 'premium'::"text" NOT NULL,
@@ -807,6 +976,48 @@ CREATE TABLE IF NOT EXISTS "public"."user_sentence_spelling" (
 ALTER TABLE "public"."user_sentence_spelling" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."user_sentence_tokens" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "user_sentence_id" "uuid" NOT NULL,
+    "position" integer NOT NULL,
+    "definition_id" "uuid",
+    "user_definition_id" "uuid",
+    "suffix" "text" DEFAULT ''::"text" NOT NULL,
+    CONSTRAINT "user_sentence_tokens_check" CHECK ((("definition_id" IS NULL) <> ("user_definition_id" IS NULL))),
+    CONSTRAINT "user_sentence_tokens_position_check" CHECK (("position" >= 0)),
+    CONSTRAINT "user_sentence_tokens_suffix_check" CHECK (("char_length"("suffix") <= 20))
+);
+
+
+ALTER TABLE "public"."user_sentence_tokens" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."user_sentences" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "thai" "text" NOT NULL,
+    "english" "text" NOT NULL,
+    "phonetics" "text",
+    "notes" "text",
+    "rating" smallint,
+    "review_count" integer DEFAULT 0 NOT NULL,
+    "last_reviewed_at" timestamp with time zone,
+    "bookmarked" boolean DEFAULT false NOT NULL,
+    "bookmarked_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "user_sentences_english_check" CHECK ((("char_length"(TRIM(BOTH FROM "english")) >= 1) AND ("char_length"(TRIM(BOTH FROM "english")) <= 1000))),
+    CONSTRAINT "user_sentences_notes_check" CHECK (("char_length"("notes") <= 2000)),
+    CONSTRAINT "user_sentences_phonetics_check" CHECK (("char_length"("phonetics") <= 2000)),
+    CONSTRAINT "user_sentences_review_count_check" CHECK (("review_count" >= 0)),
+    CONSTRAINT "user_sentences_thai_check" CHECK ((("char_length"(TRIM(BOTH FROM "thai")) >= 1) AND ("char_length"(TRIM(BOTH FROM "thai")) <= 1000)))
+);
+
+
+ALTER TABLE "public"."user_sentences" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."user_story_progress" (
     "user_id" "uuid" NOT NULL,
     "story_id" "uuid" NOT NULL,
@@ -834,6 +1045,39 @@ CREATE TABLE IF NOT EXISTS "public"."user_tag_completion" (
 ALTER TABLE "public"."user_tag_completion" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."user_tag_items" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "user_tag_id" "uuid",
+    "tag_id" "uuid",
+    "definition_id" "uuid",
+    "user_definition_id" "uuid",
+    "position" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "sentence_id" "uuid",
+    "user_sentence_id" "uuid",
+    CONSTRAINT "user_tag_items_check" CHECK ((("user_tag_id" IS NULL) <> ("tag_id" IS NULL))),
+    CONSTRAINT "user_tag_items_one_item" CHECK ((((((("definition_id" IS NOT NULL))::integer + (("user_definition_id" IS NOT NULL))::integer) + (("sentence_id" IS NOT NULL))::integer) + (("user_sentence_id" IS NOT NULL))::integer) = 1))
+);
+
+
+ALTER TABLE "public"."user_tag_items" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."user_tags" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "name" "text" NOT NULL,
+    "position" integer,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "user_tags_name_check" CHECK ((("char_length"(TRIM(BOTH FROM "name")) >= 1) AND ("char_length"(TRIM(BOTH FROM "name")) <= 60)))
+);
+
+
+ALTER TABLE "public"."user_tags" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."user_unit_bookmarks" (
     "user_id" "uuid" NOT NULL,
     "tag_id" "uuid" NOT NULL,
@@ -842,6 +1086,18 @@ CREATE TABLE IF NOT EXISTS "public"."user_unit_bookmarks" (
 
 
 ALTER TABLE "public"."user_unit_bookmarks" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."user_word_phonetics" (
+    "user_id" "uuid" NOT NULL,
+    "word_id" "uuid" NOT NULL,
+    "phonetic" "text" NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "user_word_phonetics_phonetic_check" CHECK ((("char_length"(TRIM(BOTH FROM "phonetic")) >= 1) AND ("char_length"(TRIM(BOTH FROM "phonetic")) <= 200)))
+);
+
+
+ALTER TABLE "public"."user_word_phonetics" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."user_word_spelling" (
@@ -858,6 +1114,21 @@ CREATE TABLE IF NOT EXISTS "public"."user_word_spelling" (
 
 
 ALTER TABLE "public"."user_word_spelling" OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."user_words" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "thai" "text" NOT NULL,
+    "phonetic" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "user_words_phonetic_check" CHECK (("char_length"("phonetic") <= 200)),
+    CONSTRAINT "user_words_thai_check" CHECK ((("char_length"(TRIM(BOTH FROM "thai")) >= 1) AND ("char_length"(TRIM(BOTH FROM "thai")) <= 200)))
+);
+
+
+ALTER TABLE "public"."user_words" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."users" (
@@ -923,6 +1194,11 @@ CREATE TABLE IF NOT EXISTS "public"."words" (
 
 
 ALTER TABLE "public"."words" OWNER TO "postgres";
+
+
+ALTER TABLE ONLY "public"."ai_lookup_usage"
+    ADD CONSTRAINT "ai_lookup_usage_pkey" PRIMARY KEY ("user_id", "day");
+
 
 
 ALTER TABLE ONLY "public"."app_config"
@@ -1050,6 +1326,16 @@ ALTER TABLE ONLY "public"."user_definition_knowledge"
 
 
 
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_id_user_id_key" UNIQUE ("id", "user_id");
+
+
+
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."user_entitlements"
     ADD CONSTRAINT "user_entitlements_pkey" PRIMARY KEY ("user_id", "entitlement");
 
@@ -1080,6 +1366,21 @@ ALTER TABLE ONLY "public"."user_sentence_spelling"
 
 
 
+ALTER TABLE ONLY "public"."user_sentence_tokens"
+    ADD CONSTRAINT "user_sentence_tokens_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."user_sentences"
+    ADD CONSTRAINT "user_sentences_id_user_id_key" UNIQUE ("id", "user_id");
+
+
+
+ALTER TABLE ONLY "public"."user_sentences"
+    ADD CONSTRAINT "user_sentences_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."user_story_progress"
     ADD CONSTRAINT "user_story_progress_pkey" PRIMARY KEY ("user_id", "story_id");
 
@@ -1090,13 +1391,43 @@ ALTER TABLE ONLY "public"."user_tag_completion"
 
 
 
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."user_tags"
+    ADD CONSTRAINT "user_tags_id_user_id_key" UNIQUE ("id", "user_id");
+
+
+
+ALTER TABLE ONLY "public"."user_tags"
+    ADD CONSTRAINT "user_tags_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."user_unit_bookmarks"
     ADD CONSTRAINT "user_unit_bookmarks_pkey" PRIMARY KEY ("user_id", "tag_id");
 
 
 
+ALTER TABLE ONLY "public"."user_word_phonetics"
+    ADD CONSTRAINT "user_word_phonetics_pkey" PRIMARY KEY ("user_id", "word_id");
+
+
+
 ALTER TABLE ONLY "public"."user_word_spelling"
     ADD CONSTRAINT "user_word_spelling_pkey" PRIMARY KEY ("user_id", "word_id", "mode");
+
+
+
+ALTER TABLE ONLY "public"."user_words"
+    ADD CONSTRAINT "user_words_id_user_id_key" UNIQUE ("id", "user_id");
+
+
+
+ALTER TABLE ONLY "public"."user_words"
+    ADD CONSTRAINT "user_words_pkey" PRIMARY KEY ("id");
 
 
 
@@ -1195,6 +1526,38 @@ CREATE INDEX "user_activity_days_user_day_idx" ON "public"."user_activity_days" 
 
 
 
+CREATE INDEX "user_definitions_user_idx" ON "public"."user_definitions" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "user_sentence_tokens_sentence_idx" ON "public"."user_sentence_tokens" USING "btree" ("user_sentence_id", "position");
+
+
+
+CREATE INDEX "user_sentence_tokens_user_idx" ON "public"."user_sentence_tokens" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "user_sentences_user_idx" ON "public"."user_sentences" USING "btree" ("user_id");
+
+
+
+CREATE UNIQUE INDEX "user_tag_items_unique_idx" ON "public"."user_tag_items" USING "btree" ("user_id", COALESCE("user_tag_id", "tag_id"), COALESCE("definition_id", "user_definition_id", "sentence_id", "user_sentence_id"));
+
+
+
+CREATE INDEX "user_tag_items_user_idx" ON "public"."user_tag_items" USING "btree" ("user_id");
+
+
+
+CREATE UNIQUE INDEX "user_tags_user_name_idx" ON "public"."user_tags" USING "btree" ("user_id", "lower"(TRIM(BOTH FROM "name")));
+
+
+
+CREATE UNIQUE INDEX "user_words_user_thai_idx" ON "public"."user_words" USING "btree" ("user_id", "thai");
+
+
+
 CREATE INDEX "word_components_component_definition_id_idx" ON "public"."word_components" USING "btree" ("component_definition_id");
 
 
@@ -1256,6 +1619,11 @@ CREATE OR REPLACE TRIGGER "trg_words_version" BEFORE UPDATE ON "public"."words" 
 
 
 CREATE OR REPLACE TRIGGER "word_components_publish_components" AFTER INSERT ON "public"."word_components" FOR EACH ROW EXECUTE FUNCTION "public"."publish_component_meanings"();
+
+
+
+ALTER TABLE ONLY "public"."ai_lookup_usage"
+    ADD CONSTRAINT "ai_lookup_usage_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
 
 
 
@@ -1369,6 +1737,26 @@ ALTER TABLE ONLY "public"."user_definition_knowledge"
 
 
 
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_rating_fkey" FOREIGN KEY ("rating") REFERENCES "public"."knowledge_levels"("id");
+
+
+
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_user_word_id_user_id_fkey" FOREIGN KEY ("user_word_id", "user_id") REFERENCES "public"."user_words"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_definitions"
+    ADD CONSTRAINT "user_definitions_word_id_fkey" FOREIGN KEY ("word_id") REFERENCES "public"."words"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."user_entitlements"
     ADD CONSTRAINT "user_entitlements_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
 
@@ -1414,6 +1802,36 @@ ALTER TABLE ONLY "public"."user_sentence_spelling"
 
 
 
+ALTER TABLE ONLY "public"."user_sentence_tokens"
+    ADD CONSTRAINT "user_sentence_tokens_definition_id_fkey" FOREIGN KEY ("definition_id") REFERENCES "public"."definitions"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_sentence_tokens"
+    ADD CONSTRAINT "user_sentence_tokens_user_definition_id_user_id_fkey" FOREIGN KEY ("user_definition_id", "user_id") REFERENCES "public"."user_definitions"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_sentence_tokens"
+    ADD CONSTRAINT "user_sentence_tokens_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_sentence_tokens"
+    ADD CONSTRAINT "user_sentence_tokens_user_sentence_id_user_id_fkey" FOREIGN KEY ("user_sentence_id", "user_id") REFERENCES "public"."user_sentences"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_sentences"
+    ADD CONSTRAINT "user_sentences_rating_fkey" FOREIGN KEY ("rating") REFERENCES "public"."knowledge_levels"("id");
+
+
+
+ALTER TABLE ONLY "public"."user_sentences"
+    ADD CONSTRAINT "user_sentences_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."user_story_progress"
     ADD CONSTRAINT "user_story_progress_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id");
 
@@ -1434,6 +1852,46 @@ ALTER TABLE ONLY "public"."user_tag_completion"
 
 
 
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_definition_id_fkey" FOREIGN KEY ("definition_id") REFERENCES "public"."definitions"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_sentence_id_fkey" FOREIGN KEY ("sentence_id") REFERENCES "public"."sentences"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_tag_id_fkey" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_user_definition_id_user_id_fkey" FOREIGN KEY ("user_definition_id", "user_id") REFERENCES "public"."user_definitions"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_user_sentence_fk" FOREIGN KEY ("user_sentence_id", "user_id") REFERENCES "public"."user_sentences"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tag_items"
+    ADD CONSTRAINT "user_tag_items_user_tag_id_user_id_fkey" FOREIGN KEY ("user_tag_id", "user_id") REFERENCES "public"."user_tags"("id", "user_id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_tags"
+    ADD CONSTRAINT "user_tags_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."user_unit_bookmarks"
     ADD CONSTRAINT "user_unit_bookmarks_tag_id_fkey" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id");
 
@@ -1444,6 +1902,16 @@ ALTER TABLE ONLY "public"."user_unit_bookmarks"
 
 
 
+ALTER TABLE ONLY "public"."user_word_phonetics"
+    ADD CONSTRAINT "user_word_phonetics_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_word_phonetics"
+    ADD CONSTRAINT "user_word_phonetics_word_id_fkey" FOREIGN KEY ("word_id") REFERENCES "public"."words"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."user_word_spelling"
     ADD CONSTRAINT "user_word_spelling_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
 
@@ -1451,6 +1919,11 @@ ALTER TABLE ONLY "public"."user_word_spelling"
 
 ALTER TABLE ONLY "public"."user_word_spelling"
     ADD CONSTRAINT "user_word_spelling_word_id_fkey" FOREIGN KEY ("word_id") REFERENCES "public"."words"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."user_words"
+    ADD CONSTRAINT "user_words_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE CASCADE;
 
 
 
@@ -1584,6 +2057,13 @@ CREATE POLICY "admins_full_access" ON "public"."user_story_progress" USING ("pub
 
 
 
+ALTER TABLE "public"."ai_lookup_usage" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "ai_lookup_usage: read own" ON "public"."ai_lookup_usage" FOR SELECT TO "authenticated" USING (("user_id" = "auth"."uid"()));
+
+
+
 ALTER TABLE "public"."app_config" ENABLE ROW LEVEL SECURITY;
 
 
@@ -1690,6 +2170,122 @@ CREATE POLICY "own item practice - select" ON "public"."user_item_practice" FOR 
 
 
 CREATE POLICY "own item practice - update" ON "public"."user_item_practice" FOR UPDATE USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_definitions" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_sentence_tokens" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_sentences" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_tag_items" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_tags" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_word_phonetics" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - delete" ON "public"."user_words" FOR DELETE TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_definitions" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_sentence_tokens" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_sentences" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_tag_items" FOR INSERT TO "authenticated" WITH CHECK ((("auth"."uid"() = "user_id") AND (("tag_id" IS NULL) OR (EXISTS ( SELECT 1
+   FROM "public"."tags" "t"
+  WHERE (("t"."id" = "user_tag_items"."tag_id") AND "t"."published" AND (NOT "t"."is_group")))))));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_tags" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_word_phonetics" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - insert" ON "public"."user_words" FOR INSERT TO "authenticated" WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_definitions" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_sentence_tokens" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_sentences" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_tag_items" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_tags" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_word_phonetics" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - select" ON "public"."user_words" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_definitions" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_sentence_tokens" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_sentences" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_tag_items" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK ((("auth"."uid"() = "user_id") AND (("tag_id" IS NULL) OR (EXISTS ( SELECT 1
+   FROM "public"."tags" "t"
+  WHERE (("t"."id" = "user_tag_items"."tag_id") AND "t"."published" AND (NOT "t"."is_group")))))));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_tags" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_word_phonetics" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
+
+
+
+CREATE POLICY "own rows - update" ON "public"."user_words" FOR UPDATE TO "authenticated" USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
 
 
 
@@ -1889,6 +2485,9 @@ ALTER TABLE "public"."user_activity_days" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."user_definition_knowledge" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."user_definitions" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."user_entitlements" ENABLE ROW LEVEL SECURITY;
 
 
@@ -1907,16 +2506,34 @@ ALTER TABLE "public"."user_sentence_knowledge" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."user_sentence_spelling" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."user_sentence_tokens" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."user_sentences" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."user_story_progress" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."user_tag_completion" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."user_tag_items" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."user_tags" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."user_unit_bookmarks" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."user_word_phonetics" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."user_word_spelling" ENABLE ROW LEVEL SECURITY;
+
+
+ALTER TABLE "public"."user_words" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."users" ENABLE ROW LEVEL SECURITY;
@@ -2105,6 +2722,16 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."delete_tag"("p_tag_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_tag"("p_tag_id" "uuid") TO "anon";
 GRANT ALL ON FUNCTION "public"."delete_tag"("p_tag_id" "uuid") TO "authenticated";
@@ -2139,6 +2766,24 @@ GRANT ALL ON FUNCTION "public"."increment_version"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."is_admin"() TO "anon";
 GRANT ALL ON FUNCTION "public"."is_admin"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."is_admin"() TO "service_role";
+
+
+
+GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "anon";
+GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."popular_user_sentences"("p_limit" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."popular_user_sentences"("p_limit" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."popular_user_sentences"("p_limit" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."popular_user_words"("p_limit" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."popular_user_words"("p_limit" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."popular_user_words"("p_limit" integer) TO "service_role";
 
 
 
@@ -2222,6 +2867,12 @@ GRANT ALL ON FUNCTION "public"."touch_updated_at"() TO "service_role";
 
 
 
+
+
+
+GRANT ALL ON TABLE "public"."ai_lookup_usage" TO "anon";
+GRANT ALL ON TABLE "public"."ai_lookup_usage" TO "authenticated";
+GRANT ALL ON TABLE "public"."ai_lookup_usage" TO "service_role";
 
 
 
@@ -2351,6 +3002,12 @@ GRANT ALL ON TABLE "public"."user_definition_knowledge" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."user_definitions" TO "anon";
+GRANT ALL ON TABLE "public"."user_definitions" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_definitions" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."user_entitlements" TO "anon";
 GRANT ALL ON TABLE "public"."user_entitlements" TO "authenticated";
 GRANT ALL ON TABLE "public"."user_entitlements" TO "service_role";
@@ -2387,6 +3044,18 @@ GRANT ALL ON TABLE "public"."user_sentence_spelling" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."user_sentence_tokens" TO "anon";
+GRANT ALL ON TABLE "public"."user_sentence_tokens" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_sentence_tokens" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."user_sentences" TO "anon";
+GRANT ALL ON TABLE "public"."user_sentences" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_sentences" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."user_story_progress" TO "anon";
 GRANT ALL ON TABLE "public"."user_story_progress" TO "authenticated";
 GRANT ALL ON TABLE "public"."user_story_progress" TO "service_role";
@@ -2399,15 +3068,39 @@ GRANT ALL ON TABLE "public"."user_tag_completion" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."user_tag_items" TO "anon";
+GRANT ALL ON TABLE "public"."user_tag_items" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_tag_items" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."user_tags" TO "anon";
+GRANT ALL ON TABLE "public"."user_tags" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_tags" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."user_unit_bookmarks" TO "anon";
 GRANT ALL ON TABLE "public"."user_unit_bookmarks" TO "authenticated";
 GRANT ALL ON TABLE "public"."user_unit_bookmarks" TO "service_role";
 
 
 
+GRANT ALL ON TABLE "public"."user_word_phonetics" TO "anon";
+GRANT ALL ON TABLE "public"."user_word_phonetics" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_word_phonetics" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."user_word_spelling" TO "anon";
 GRANT ALL ON TABLE "public"."user_word_spelling" TO "authenticated";
 GRANT ALL ON TABLE "public"."user_word_spelling" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."user_words" TO "anon";
+GRANT ALL ON TABLE "public"."user_words" TO "authenticated";
+GRANT ALL ON TABLE "public"."user_words" TO "service_role";
 
 
 
