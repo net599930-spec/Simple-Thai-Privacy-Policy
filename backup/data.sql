@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict Fag3ijZWOZu6qonKHLu4g6KHQoXNn9Tpd4HGdhaibre3BNKmZN260YSgHQZfcAz
+-- \restrict t2kbSbHCP8Igo53n4Hz6hwidLgWd741JmVGwLnwU2MA3BaQe3PidgdrBf7HbyUR
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12
@@ -100,6 +100,7 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	797d13ab-2cf9-4b77-9921-fcec4121172d	authenticated	authenticated	candiceford.80858@gmail.com	\N	2026-11-05 11:19:00.951353+00	\N		\N		\N			\N	2026-11-05 11:19:00.965336+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "108984105589987065355", "name": "Candice Ford", "email": "candiceford.80858@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocIPWXM9ebI0ItUm9WDc1lHTm7eQlSPL8xaRehw8fUVgHm6ylA=s96-c", "full_name": "Candice Ford", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocIPWXM9ebI0ItUm9WDc1lHTm7eQlSPL8xaRehw8fUVgHm6ylA=s96-c", "provider_id": "108984105589987065355", "email_verified": true, "phone_verified": false}	\N	2026-11-05 11:19:00.88314+00	2026-11-05 11:19:01.026932+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	97a5f597-94ac-4dbd-a776-461e8a3c657b	authenticated	authenticated	learnspanish830@gmail.com	\N	2026-12-22 12:44:03.313172+00	\N		\N		\N			\N	2026-12-22 12:44:03.326646+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "109573993476016922808", "name": "Learn Spanish", "email": "learnspanish830@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "full_name": "Learn Spanish", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "provider_id": "109573993476016922808", "email_verified": true, "phone_verified": false}	\N	2026-12-22 12:44:03.240592+00	2026-12-22 16:44:28.129701+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	authenticated	authenticated	sp7593003@gmail.com	\N	2026-12-26 13:58:42.040266+00	\N		\N		\N			\N	2026-12-26 13:58:42.054175+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "104114368808866856610", "name": "Siti Patimah", "email": "sp7593003@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "full_name": "Siti Patimah", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "provider_id": "104114368808866856610", "email_verified": true, "phone_verified": false}	\N	2026-12-26 13:58:41.969473+00	2026-12-26 13:58:42.117851+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	69c41882-8260-46dd-8248-e3f16412c404	authenticated	authenticated	padelkarhardik@gmail.com	\N	2026-12-27 21:38:27.374455+00	\N		\N		\N			\N	2026-12-27 21:38:27.389078+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "110910889269719464412", "name": "Hardik Padelkar", "email": "padelkarhardik@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "full_name": "Hardik Padelkar", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "provider_id": "110910889269719464412", "email_verified": true, "phone_verified": false}	\N	2026-12-27 21:38:27.29923+00	2026-12-27 21:38:27.454615+00	\N	\N			\N		0	\N		\N	f	\N	f
 \.
 
 
@@ -123,6 +124,7 @@ f544881d-7515-4568-a8f0-bb620f4cec66	f544881d-7515-4568-a8f0-bb620f4cec66	{"sub"
 113966731598849692412	215928c5-9268-4e42-9560-3426b3b63a41	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	google	2026-08-13 16:34:33.385599+00	2026-08-13 16:34:33.385661+00	2026-12-22 12:01:57.845932+00	ff1afe59-ba60-4a0f-b040-0adca83df427
 109573993476016922808	97a5f597-94ac-4dbd-a776-461e8a3c657b	{"iss": "https://accounts.google.com", "sub": "109573993476016922808", "name": "Learn Spanish", "email": "learnspanish830@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "full_name": "Learn Spanish", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "provider_id": "109573993476016922808", "email_verified": true, "phone_verified": false}	google	2026-12-22 12:44:03.298827+00	2026-12-22 12:44:03.298915+00	2026-12-22 12:44:03.298915+00	77c74683-87ac-4f1f-ba60-ee19a631ba91
 104114368808866856610	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	{"iss": "https://accounts.google.com", "sub": "104114368808866856610", "name": "Siti Patimah", "email": "sp7593003@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "full_name": "Siti Patimah", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "provider_id": "104114368808866856610", "email_verified": true, "phone_verified": false}	google	2026-12-26 13:58:42.02946+00	2026-12-26 13:58:42.030233+00	2026-12-26 13:58:42.030233+00	155d5f97-922f-4668-884e-62e4653e6d86
+110910889269719464412	69c41882-8260-46dd-8248-e3f16412c404	{"iss": "https://accounts.google.com", "sub": "110910889269719464412", "name": "Hardik Padelkar", "email": "padelkarhardik@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "full_name": "Hardik Padelkar", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "provider_id": "110910889269719464412", "email_verified": true, "phone_verified": false}	google	2026-12-27 21:38:27.360977+00	2026-12-27 21:38:27.361753+00	2026-12-27 21:38:27.361753+00	4b5f1a97-89dc-4be2-ac79-eb115221f0f0
 \.
 
 
@@ -238,6 +240,7 @@ bd5f4f3e-2868-4f9c-9a0d-bcd238d818d7	797d13ab-2cf9-4b77-9921-fcec4121172d	2026-1
 19b6e1cd-8ea8-4503-9ca4-275af85182b4	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-06 13:04:06.950125+00	2026-11-06 14:03:33.130894+00	\N	aal1	\N	2026-11-06 14:03:33.130754	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 d504bc04-7862-4b22-a7cd-3713e63ea2c8	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	2026-12-26 13:58:42.055462+00	2026-12-26 13:58:42.055462+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	114.10.13.179	\N	\N	\N	\N	\N
 f52cadc7-5b51-4171-ba94-cecb721c7955	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-12-22 16:44:50.326426+00	2026-12-27 01:26:03.981875+00	\N	aal1	\N	2026-12-27 01:26:03.981733	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
+f17d3266-2e15-4a4e-8708-203eddd99d71	69c41882-8260-46dd-8248-e3f16412c404	2026-12-27 21:38:27.39027+00	2026-12-27 21:38:27.39027+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	152.59.13.117	\N	\N	\N	\N	\N
 cfac4389-5d3d-4a46-afb5-274b2fb4ccd4	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 11:28:57.031813+00	2026-11-09 11:28:57.031813+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 c3c4dcfe-f6a1-4d82-8996-f459df80d28d	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 12:10:49.876859+00	2026-11-09 12:10:49.876859+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 ef065a7d-2b28-41eb-b441-7324fcc79ace	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 12:43:21.286484+00	2026-11-09 14:16:22.57761+00	\N	aal1	\N	2026-11-09 14:16:22.576909	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
@@ -353,6 +356,7 @@ d621fb48-7f12-40d9-b829-c1221862c5e6	2026-12-19 19:17:56.526131+00	2026-12-19 19
 556796cc-7957-4986-bc91-58366529e728	2026-12-21 23:09:18.350507+00	2026-12-21 23:09:18.350507+00	oauth	b489febf-77c6-4f00-896e-e9a8959f159f
 f52cadc7-5b51-4171-ba94-cecb721c7955	2026-12-22 16:44:50.35528+00	2026-12-22 16:44:50.35528+00	oauth	9dce3e8c-4af0-4476-8011-4e3b93f88ff2
 d504bc04-7862-4b22-a7cd-3713e63ea2c8	2026-12-26 13:58:42.119304+00	2026-12-26 13:58:42.119304+00	oauth	f316e9da-ebff-46a0-a162-eef33ddfc5e3
+f17d3266-2e15-4a4e-8708-203eddd99d71	2026-12-27 21:38:27.456056+00	2026-12-27 21:38:27.456056+00	oauth	b54794f3-46cd-4dd3-84c6-24b8d5ba4c9b
 \.
 
 
@@ -909,6 +913,7 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	717	dddbcyifeczq	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	f	2026-12-26 13:58:42.08466+00	2026-12-26 13:58:42.08466+00	\N	d504bc04-7862-4b22-a7cd-3713e63ea2c8
 00000000-0000-0000-0000-000000000000	716	rsthevwaj3d3	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-25 07:56:07.71282+00	2026-12-27 01:26:03.910216+00	acvmpxfe3okr	f52cadc7-5b51-4171-ba94-cecb721c7955
 00000000-0000-0000-0000-000000000000	718	grna7zjw653u	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	f	2026-12-27 01:26:03.940721+00	2026-12-27 01:26:03.940721+00	rsthevwaj3d3	f52cadc7-5b51-4171-ba94-cecb721c7955
+00000000-0000-0000-0000-000000000000	719	tb4czumb4fl7	69c41882-8260-46dd-8248-e3f16412c404	f	2026-12-27 21:38:27.420709+00	2026-12-27 21:38:27.420709+00	\N	f17d3266-2e15-4a4e-8708-203eddd99d71
 \.
 
 
@@ -1007,6 +1012,7 @@ b6b14855-6e90-4bf1-a92b-5c27fcc383f8	star.stary028@gmail.com	Star	2026-12-17 02:
 e99133f9-26e9-4c95-a85e-3723f3ca4297	tn407883@gmail.com	Thang Nguyen	2026-12-21 23:09:18.1376+00	lowest	f
 97a5f597-94ac-4dbd-a776-461e8a3c657b	learnspanish830@gmail.com	Learn Spanish	2026-12-22 12:44:03.225026+00	lowest	f
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	sp7593003@gmail.com	Siti Patimah	2026-12-26 13:58:41.882904+00	lowest	f
+69c41882-8260-46dd-8248-e3f16412c404	padelkarhardik@gmail.com	Hardik Padelkar	2026-12-27 21:38:27.217633+00	lowest	f
 \.
 
 
@@ -8463,6 +8469,7 @@ e99133f9-26e9-4c95-a85e-3723f3ca4297	85546f8a-5693-4f96-ab53-0d167dc6a95d	2026-1
 883acf3c-a9ec-4297-b1ec-dc036ac933bd	4180715e-0670-424c-a439-30902a0d9de5	2026-12-14	1	{"r": 1}	{"k": 3, "r": 10, "s": 5}	\N	3	2	0	0	{"0": 1, "1": 1, "2": 1, "3": 1, "4": 1}	{}	2026-12-14 12:34:19.481504+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	31576cd5-4b51-4605-a363-6687f0777582	2026-12-14	4	{"r": 4}	{"k": 3, "r": 10, "s": 5}	\N	3	0	1	0	{"4": 3}	{"4": 1}	2026-12-19 19:17:57.614692+00
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	960f5350-894b-4532-be21-51c42439a57c	2026-12-26	17	{"r": 17}	{"k": 3, "r": 10, "s": 5}	\N	0	0	0	0	{}	{}	2026-12-26 14:03:09.069055+00
+69c41882-8260-46dd-8248-e3f16412c404	72319e36-dc72-4251-9d81-fbd13428fc14	2026-12-28	2	{"r": 2}	{"k": 3, "r": 10, "s": 5}	\N	0	0	0	0	{}	{}	2026-12-27 21:38:27.761051+00
 \.
 
 
@@ -9263,6 +9270,7 @@ b249485c-b7a9-40fd-bc98-776588cc987d	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	20
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	8221c2e4-15e2-43c4-9362-0329eb97a0b5	2	1	2026-12-13 19:24:32.010276+00	2026-12-13 19:24:36.361315+00	2026-12-13 19:24:36.361315+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	1c555c39-1b58-4c11-b041-a0edf513b20d	2	1	2026-12-13 19:24:41.769806+00	2026-12-13 19:24:44.845352+00	2026-12-13 19:24:45.213845+00	f	\N
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	05814f0b-5390-4b98-b689-ae1ed953620b	1	1	2026-12-26 14:00:47.502327+00	2026-12-26 14:00:47.502327+00	2026-12-26 14:00:47.800737+00	f	\N
+69c41882-8260-46dd-8248-e3f16412c404	a4c53bef-09c4-4812-aa4e-7622f3671ba0	0	1	2026-12-27 21:38:26.840745+00	2026-12-27 21:38:28.172145+00	2026-12-27 21:38:28.41344+00	t	2026-12-27 21:38:28.41344+00
 883acf3c-a9ec-4297-b1ec-dc036ac933bd	a4c53bef-09c4-4812-aa4e-7622f3671ba0	3	1	2026-12-14 12:34:16.563501+00	2026-12-14 12:34:13.477932+00	2026-12-14 12:34:19.17179+00	f	\N
 e99133f9-26e9-4c95-a85e-3723f3ca4297	a4c53bef-09c4-4812-aa4e-7622f3671ba0	0	1	2026-12-21 23:10:53.105324+00	2026-12-21 23:10:43.338223+00	2026-12-21 23:11:21.526388+00	f	\N
 97a5f597-94ac-4dbd-a776-461e8a3c657b	5f45e3f0-c4d3-4fd0-917c-1e10669dc5c2	3	1	2026-12-22 13:26:00.971074+00	2026-12-22 13:26:03.672628+00	2026-12-22 13:26:03.672628+00	f	\N
@@ -9654,6 +9662,7 @@ c15e7f38-cc2a-4b8c-a624-9ba55bb60062	w:cbcbcd9f-406a-40e0-a44c-a73c93ed47a8	2026
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	s:4aadb1b6-308a-4532-9df7-601e80d0de60	2026-12-26 14:02:51.50479+00
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	s:0ff6daec-2293-438f-be50-c382b4872e77	2026-12-26 14:03:00.676015+00
 c15e7f38-cc2a-4b8c-a624-9ba55bb60062	s:6d3a2e56-b0ff-451f-95b4-b2b165636f60	2026-12-26 14:03:07.066251+00
+69c41882-8260-46dd-8248-e3f16412c404	w:fcd5c518-3368-4e51-9050-926a11975a02	2026-12-27 21:12:18.293641+00
 \.
 
 
@@ -14660,13 +14669,13 @@ COPY "storage"."s3_multipart_uploads_parts" ("id", "upload_id", "size", "part_nu
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 718, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 719, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict Fag3ijZWOZu6qonKHLu4g6KHQoXNn9Tpd4HGdhaibre3BNKmZN260YSgHQZfcAz
+-- \unrestrict t2kbSbHCP8Igo53n4Hz6hwidLgWd741JmVGwLnwU2MA3BaQe3PidgdrBf7HbyUR
 
 RESET ALL;
