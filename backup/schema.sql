@@ -13,6 +13,13 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 
+CREATE EXTENSION IF NOT EXISTS "pg_net" WITH SCHEMA "extensions";
+
+
+
+
+
+
 COMMENT ON SCHEMA "public" IS 'standard public schema';
 
 
@@ -45,29 +52,30 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
 
 
 
-CREATE OR REPLACE FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."ai_lookup_refund"("p_user" "uuid", "p_kind" "text" DEFAULT 'word'::"text") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO 'public'
     AS $$
   update public.ai_lookup_usage
     set count = greatest(count - 1, 0)
-    where user_id = p_user and day = (now() at time zone 'utc')::date;
+    where user_id = p_user and kind = p_kind
+      and day = (now() at time zone 'utc')::date;
 $$;
 
 
-ALTER FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."ai_lookup_refund"("p_user" "uuid", "p_kind" "text") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) RETURNS integer
+CREATE OR REPLACE FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer, "p_kind" "text" DEFAULT 'word'::"text") RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO 'public'
     AS $$
 declare
   v_count int;
 begin
-  insert into public.ai_lookup_usage as u (user_id, day, count)
-  values (p_user, (now() at time zone 'utc')::date, 1)
-  on conflict (user_id, day) do update
+  insert into public.ai_lookup_usage as u (user_id, day, kind, count)
+  values (p_user, (now() at time zone 'utc')::date, p_kind, 1)
+  on conflict (user_id, day, kind) do update
     set count = u.count + 1
     where u.count < p_limit
   returning u.count into v_count;
@@ -75,7 +83,8 @@ begin
     -- (only possible with p_limit < 1)
     update public.ai_lookup_usage
       set count = count - 1
-      where user_id = p_user and day = (now() at time zone 'utc')::date;
+      where user_id = p_user and kind = p_kind
+        and day = (now() at time zone 'utc')::date;
     return null;
   end if;
   return v_count;
@@ -83,7 +92,7 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) OWNER TO "postgres";
+ALTER FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer, "p_kind" "text") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."delete_tag"("p_tag_id" "uuid") RETURNS "void"
@@ -240,6 +249,50 @@ $$;
 
 
 ALTER FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."notify_new_feedback"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_topic text;
+begin
+  -- Too many? Remove the two dashes to only get bugs and AI problems:
+  -- if new.kind <> 'bug' then return new; end if;
+
+  select decrypted_secret into v_topic
+    from vault.decrypted_secrets where name = 'feedback_ntfy_topic';
+  if v_topic is null then return new; end if;
+
+  -- Sent in the background, after the row is saved.
+  perform net.http_post(
+    url := 'https://ntfy.sh/',
+    body := jsonb_build_object(
+      'topic', v_topic,
+      'title', case
+        when new.source = 'server' and new.choice = 'ai_insufficient_quota'
+          then 'AI is out of credit'
+        when new.source = 'server' then 'AI lookups are failing'
+        when new.kind = 'bug' then 'New bug report'
+        when new.kind = 'idea' then 'New idea'
+        when new.kind = 'next_feature' then 'New feature vote'
+        else 'New message'
+      end,
+      'message', 'Simple Thai: open More > Feedback to read it.'
+    ),
+    timeout_milliseconds := 5000
+  );
+  return new;
+exception when others then
+  -- A notification problem must never stop feedback from being saved.
+  raise warning 'notify_new_feedback: %', sqlerrm;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."notify_new_feedback"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."popular_user_sentences"("p_limit" integer DEFAULT 100) RETURNS TABLE("thai" "text", "english" "text", "user_count" integer, "last_added_at" timestamp with time zone)
@@ -544,7 +597,9 @@ CREATE TABLE IF NOT EXISTS "public"."ai_lookup_usage" (
     "user_id" "uuid" NOT NULL,
     "day" "date" DEFAULT (("now"() AT TIME ZONE 'utc'::"text"))::"date" NOT NULL,
     "count" integer DEFAULT 0 NOT NULL,
-    CONSTRAINT "ai_lookup_usage_count_check" CHECK (("count" >= 0))
+    "kind" "text" DEFAULT 'word'::"text" NOT NULL,
+    CONSTRAINT "ai_lookup_usage_count_check" CHECK (("count" >= 0)),
+    CONSTRAINT "ai_lookup_usage_kind_check" CHECK (("kind" = ANY (ARRAY['word'::"text", 'sentence'::"text"])))
 );
 
 
@@ -638,7 +693,7 @@ CREATE TABLE IF NOT EXISTS "public"."feedback" (
     CONSTRAINT "feedback_kind_check" CHECK (("kind" = ANY (ARRAY['next_feature'::"text", 'bug'::"text", 'idea'::"text", 'other'::"text"]))),
     CONSTRAINT "feedback_message_check" CHECK (("char_length"("message") <= 4000)),
     CONSTRAINT "feedback_platform_check" CHECK (("char_length"("platform") <= 20)),
-    CONSTRAINT "feedback_source_check" CHECK (("source" = ANY (ARRAY['round_end'::"text", 'more'::"text"])))
+    CONSTRAINT "feedback_source_check" CHECK (("source" = ANY (ARRAY['round_end'::"text", 'more'::"text", 'server'::"text"])))
 );
 
 
@@ -1197,7 +1252,7 @@ ALTER TABLE "public"."words" OWNER TO "postgres";
 
 
 ALTER TABLE ONLY "public"."ai_lookup_usage"
-    ADD CONSTRAINT "ai_lookup_usage_pkey" PRIMARY KEY ("user_id", "day");
+    ADD CONSTRAINT "ai_lookup_usage_pkey" PRIMARY KEY ("user_id", "day", "kind");
 
 
 
@@ -1474,6 +1529,10 @@ CREATE INDEX "feedback_created_idx" ON "public"."feedback" USING "btree" ("creat
 
 
 
+CREATE UNIQUE INDEX "feedback_server_daily_idx" ON "public"."feedback" USING "btree" (((("created_at" AT TIME ZONE 'utc'::"text"))::"date"), "choice") WHERE ("source" = 'server'::"text");
+
+
+
 CREATE INDEX "idx_definitions_word" ON "public"."definitions" USING "btree" ("word_id");
 
 
@@ -1563,6 +1622,10 @@ CREATE INDEX "word_components_component_definition_id_idx" ON "public"."word_com
 
 
 CREATE OR REPLACE TRIGGER "definitions_publish_components" AFTER INSERT OR UPDATE OF "published" ON "public"."definitions" FOR EACH ROW EXECUTE FUNCTION "public"."publish_component_meanings"();
+
+
+
+CREATE OR REPLACE TRIGGER "feedback_notify" AFTER INSERT ON "public"."feedback" FOR EACH ROW EXECUTE FUNCTION "public"."notify_new_feedback"();
 
 
 
@@ -2106,7 +2169,7 @@ CREATE POLICY "feedback - admin update" ON "public"."feedback" FOR UPDATE USING 
 
 
 
-CREATE POLICY "feedback - insert" ON "public"."feedback" FOR INSERT TO "authenticated", "anon" WITH CHECK ((("user_id" IS NULL) OR ("user_id" = "auth"."uid"())));
+CREATE POLICY "feedback - insert" ON "public"."feedback" FOR INSERT TO "authenticated", "anon" WITH CHECK (((("user_id" IS NULL) OR ("user_id" = "auth"."uid"())) AND ("source" <> 'server'::"text")));
 
 
 
@@ -2568,6 +2631,9 @@ ALTER TABLE "public"."words" ENABLE ROW LEVEL SECURITY;
 ALTER PUBLICATION "supabase_realtime" OWNER TO "postgres";
 
 
+
+
+
 GRANT USAGE ON SCHEMA "public" TO "postgres";
 GRANT USAGE ON SCHEMA "public" TO "anon";
 GRANT USAGE ON SCHEMA "public" TO "authenticated";
@@ -2722,13 +2788,13 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid", "p_kind" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."ai_lookup_refund"("p_user" "uuid", "p_kind" "text") TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer) TO "service_role";
+REVOKE ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer, "p_kind" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."ai_lookup_take"("p_user" "uuid", "p_limit" integer, "p_kind" "text") TO "service_role";
 
 
 
@@ -2772,6 +2838,12 @@ GRANT ALL ON FUNCTION "public"."is_admin"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "anon";
 GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."merge_user_word"("p_user_word_id" "uuid") TO "service_role";
+
+
+
+GRANT ALL ON FUNCTION "public"."notify_new_feedback"() TO "anon";
+GRANT ALL ON FUNCTION "public"."notify_new_feedback"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."notify_new_feedback"() TO "service_role";
 
 
 

@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict C6NumfEhyQ6akR6kaiqQJdL9yHEN3PCFHnjFR5MRm2mJwpwE0BuPnuO1RdkRWxw
+-- \restrict WxnSxZqv9BWsWePpxZXVNU9HdbPNoOUG0I7rOLorapa6xPlbeC7LY0fxqB0QeJ1
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12
@@ -82,18 +82,18 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 00000000-0000-0000-0000-000000000000	09b1cc4a-f01d-4d65-b4b4-df31801b16ba	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:20:42.522149+00	{}	{}	\N	2026-08-11 20:20:42.498003+00	2026-08-11 20:20:42.531403+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	9bef0cde-6915-43cb-a0d7-37b590f7f151	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:44:58.316597+00	{}	{}	\N	2026-08-11 20:44:58.285915+00	2026-08-11 20:44:58.339723+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	687cbee6-3f81-49a1-9915-c7babd17b096	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-21 13:16:29.028963+00	{}	{}	\N	2026-08-21 13:16:28.944984+00	2026-08-21 19:36:42.493639+00	\N	\N			\N		0	\N		\N	f	\N	t
+00000000-0000-0000-0000-000000000000	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	authenticated	authenticated	net599930@gmail.com	$2a$06$Eo8NC9VMIANJrrEqeyeSPOFAl/lzl0SD3dceo7c2xrhPDOWBeL5Ei	2026-08-11 17:19:49.844626+00	\N		\N		2026-08-13 17:01:15.014302+00			\N	2026-12-22 16:44:50.326291+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "106277885919894158810", "name": "Net", "email": "net599930@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "full_name": "Net", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "provider_id": "106277885919894158810", "email_verified": true, "phone_verified": false}	\N	2026-08-11 17:19:49.813218+00	2026-12-30 23:12:16.310145+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	46fae9b4-ed74-4139-ba79-c207e73da2fb	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 21:12:21.989447+00	{}	{}	\N	2026-08-11 21:12:21.945509+00	2026-08-11 21:12:22.007931+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	40ac697c-48ff-4f3a-b479-0e8c6d6ea3a0	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 20:55:25.739898+00	{}	{}	\N	2026-08-11 20:55:25.704179+00	2026-08-12 04:29:18.058513+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	45f6b261-2c1b-4c01-8e24-703d7bbc7f74	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 21:21:26.064478+00	{}	{}	\N	2026-08-11 21:21:26.024363+00	2026-08-11 21:21:26.071885+00	\N	\N			\N		0	\N		\N	f	\N	t
 00000000-0000-0000-0000-000000000000	f544881d-7515-4568-a8f0-bb620f4cec66	authenticated	authenticated	k.black000000@gmail.com	$2a$10$bDPVWR5ZaWsENLZXG/NHt.wBWS7oCrM95ZXESEQVHA4p/IR5TcKky	2026-08-11 20:53:22.112694+00	\N		\N		\N			2026-08-11 20:52:42.835465+00	2026-08-11 21:22:41.513734+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-08-11 20:51:57.589137+00	2026-08-11 21:22:41.536237+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	8acd1e7c-40e6-400c-8429-9a7ba473299c	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-08-11 21:30:06.225714+00	{}	{}	\N	2026-08-11 21:30:06.190124+00	2026-08-11 21:30:06.235212+00	\N	\N			\N		0	\N		\N	f	\N	t
-00000000-0000-0000-0000-000000000000	90627bd1-c0d4-4034-b009-c59b570870da	authenticated	authenticated	varnelo317@gmail.com	\N	2026-11-11 11:44:53.72441+00	\N		\N		\N			\N	2026-11-11 11:44:53.73618+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "104074141603743544306", "name": "Varnelo", "email": "varnelo317@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "full_name": "Varnelo", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "provider_id": "104074141603743544306", "email_verified": true, "phone_verified": false}	\N	2026-11-11 11:44:53.66034+00	2026-11-29 14:03:23.858434+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	authenticated	authenticated	net599930@gmail.com	$2a$06$Eo8NC9VMIANJrrEqeyeSPOFAl/lzl0SD3dceo7c2xrhPDOWBeL5Ei	2026-08-11 17:19:49.844626+00	\N		\N		2026-08-13 17:01:15.014302+00			\N	2026-12-22 16:44:50.326291+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "106277885919894158810", "name": "Net", "email": "net599930@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "full_name": "Net", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "provider_id": "106277885919894158810", "email_verified": true, "phone_verified": false}	\N	2026-08-11 17:19:49.813218+00	2026-12-29 12:41:14.713908+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	90627bd1-c0d4-4034-b009-c59b570870da	authenticated	authenticated	varnelo317@gmail.com	\N	2026-11-11 11:44:53.72441+00	\N		\N		\N			\N	2026-12-31 00:18:05.518472+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "104074141603743544306", "name": "Varnelo", "email": "varnelo317@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "full_name": "Varnelo", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "provider_id": "104074141603743544306", "email_verified": true, "phone_verified": false}	\N	2026-11-11 11:44:53.66034+00	2026-12-31 00:18:05.598414+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	b6b14855-6e90-4bf1-a92b-5c27fcc383f8	authenticated	authenticated	star.stary028@gmail.com	\N	2026-12-17 02:56:01.321835+00	\N		\N		\N			\N	2026-12-17 02:56:01.341084+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "107407112028514233989", "name": "Star", "email": "star.stary028@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "full_name": "Star", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "provider_id": "107407112028514233989", "email_verified": true, "phone_verified": false}	\N	2026-12-17 02:56:01.228454+00	2026-12-17 02:56:01.410279+00	\N	\N			\N		0	\N		\N	f	\N	f
-00000000-0000-0000-0000-000000000000	e99133f9-26e9-4c95-a85e-3723f3ca4297	authenticated	authenticated	tn407883@gmail.com	\N	2026-12-21 23:09:18.28541+00	\N		\N		\N			\N	2026-12-21 23:09:18.296622+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "111962234819767947327", "name": "Thang Nguyen", "email": "tn407883@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "full_name": "Thang Nguyen", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "provider_id": "111962234819767947327", "email_verified": true, "phone_verified": false}	\N	2026-12-21 23:09:18.215652+00	2026-12-29 14:02:03.802401+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	e99133f9-26e9-4c95-a85e-3723f3ca4297	authenticated	authenticated	tn407883@gmail.com	\N	2026-12-21 23:09:18.28541+00	\N		\N		\N			\N	2026-12-21 23:09:18.296622+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "111962234819767947327", "name": "Thang Nguyen", "email": "tn407883@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "full_name": "Thang Nguyen", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "provider_id": "111962234819767947327", "email_verified": true, "phone_verified": false}	\N	2026-12-21 23:09:18.215652+00	2026-12-30 11:09:34.846134+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	74c3ff16-f356-4a1d-8476-79a04cdc3940	authenticated	authenticated	\N		\N	\N		\N		\N			\N	2026-10-04 11:16:31.916176+00	{}	{}	\N	2026-10-04 11:16:31.877953+00	2026-10-04 11:16:31.923674+00	\N	\N			\N		0	\N		\N	f	\N	t
-00000000-0000-0000-0000-000000000000	215928c5-9268-4e42-9560-3426b3b63a41	authenticated	authenticated	nthings778@gmail.com	$2a$06$BfZDfPZd1lOkkahd9vvvdeS.bwV1KdAtOICA7pIgsKBQqbKCRqw5q	2026-08-13 16:34:33.402592+00	\N		\N		\N			\N	2026-12-22 12:01:57.872806+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	\N	2026-08-13 16:34:33.366996+00	2026-12-22 12:01:57.915862+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	6b4f0435-3591-47f5-9d31-54781f3cae7a	authenticated	authenticated	loreena.maas@gmail.com	\N	2026-12-12 15:00:38.606744+00	\N		\N		\N			\N	2026-12-12 15:00:38.623845+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "107418774436708427956", "name": "Loreena M", "email": "loreena.maas@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL2mmWV1YLfLleuC6SXyONGiLcgHlBdDP-sCy9mr8c94v-WyYJ7=s96-c", "full_name": "Loreena M", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL2mmWV1YLfLleuC6SXyONGiLcgHlBdDP-sCy9mr8c94v-WyYJ7=s96-c", "provider_id": "107418774436708427956", "email_verified": true, "phone_verified": false}	\N	2026-12-12 15:00:38.533859+00	2026-12-12 17:05:08.098702+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	215928c5-9268-4e42-9560-3426b3b63a41	authenticated	authenticated	nthings778@gmail.com	$2a$06$BfZDfPZd1lOkkahd9vvvdeS.bwV1KdAtOICA7pIgsKBQqbKCRqw5q	2026-08-13 16:34:33.402592+00	\N		\N		\N			\N	2026-12-30 22:22:13.434967+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	\N	2026-08-13 16:34:33.366996+00	2026-12-30 23:24:13.217271+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	2ad6e04d-006d-4a71-ad51-ca58040df9a8	authenticated	authenticated	vishalmanne48@gmail.com	\N	2026-10-30 13:00:43.805574+00	\N		\N		\N			\N	2026-10-30 13:01:31.352888+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "115446694342961846776", "name": "Vishal Reddy", "email": "vishalmanne48@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocIz19itYJwTnkWZdQNScHkXDLY6arVTvrX-02neBe4LRG6nxw=s96-c", "full_name": "Vishal Reddy", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocIz19itYJwTnkWZdQNScHkXDLY6arVTvrX-02neBe4LRG6nxw=s96-c", "provider_id": "115446694342961846776", "email_verified": true, "phone_verified": false}	\N	2026-10-30 13:00:43.738243+00	2026-10-30 13:01:31.356283+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	fc7985b8-9375-40f0-8ee9-f13d75eb1d10	authenticated	authenticated	ednaperkins.32153@gmail.com	\N	2026-10-30 04:42:51.141716+00	\N		\N		\N			\N	2026-10-30 04:42:51.151696+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "110133921827169678987", "name": "Edna Perkins", "email": "ednaperkins.32153@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKO-PiabUWo9pAZOpnz4STZ4UQ-5A13O2XlPXzGTGKny8ZS2w=s96-c", "full_name": "Edna Perkins", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKO-PiabUWo9pAZOpnz4STZ4UQ-5A13O2XlPXzGTGKny8ZS2w=s96-c", "provider_id": "110133921827169678987", "email_verified": true, "phone_verified": false}	\N	2026-10-30 04:42:51.073327+00	2026-10-30 04:42:51.196654+00	\N	\N			\N		0	\N		\N	f	\N	f
 00000000-0000-0000-0000-000000000000	883acf3c-a9ec-4297-b1ec-dc036ac933bd	authenticated	authenticated	yugenexy010@gmail.com	\N	2026-12-14 12:33:45.333836+00	\N		\N		\N			\N	2026-12-14 12:33:45.345455+00	{"provider": "google", "providers": ["google"]}	{"iss": "https://accounts.google.com", "sub": "108478393484619932694", "name": "Yugene", "email": "yugenexy010@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocK4ZPUxynmK2f781cg9GINP5ObO63a2wItCcFspaKFFv9O4cnY=s96-c", "full_name": "Yugene", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocK4ZPUxynmK2f781cg9GINP5ObO63a2wItCcFspaKFFv9O4cnY=s96-c", "provider_id": "108478393484619932694", "email_verified": true, "phone_verified": false}	\N	2026-12-14 12:33:45.25789+00	2026-12-14 12:33:45.3969+00	\N	\N			\N		0	\N		\N	f	\N	f
@@ -114,19 +114,19 @@ COPY "auth"."identities" ("provider_id", "user_id", "identity_data", "provider",
 f544881d-7515-4568-a8f0-bb620f4cec66	f544881d-7515-4568-a8f0-bb620f4cec66	{"sub": "f544881d-7515-4568-a8f0-bb620f4cec66", "email": "k.black000000@gmail.com", "email_verified": true, "phone_verified": false}	email	2026-08-11 20:53:22.105718+00	2026-08-11 20:53:22.105768+00	2026-08-11 20:53:22.115395+00	8131e83e-0000-405a-898b-054dcc9a7b7a
 108984105589987065355	797d13ab-2cf9-4b77-9921-fcec4121172d	{"iss": "https://accounts.google.com", "sub": "108984105589987065355", "name": "Candice Ford", "email": "candiceford.80858@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocIPWXM9ebI0ItUm9WDc1lHTm7eQlSPL8xaRehw8fUVgHm6ylA=s96-c", "full_name": "Candice Ford", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocIPWXM9ebI0ItUm9WDc1lHTm7eQlSPL8xaRehw8fUVgHm6ylA=s96-c", "provider_id": "108984105589987065355", "email_verified": true, "phone_verified": false}	google	2026-11-05 11:19:00.93666+00	2026-11-05 11:19:00.936734+00	2026-11-05 11:19:00.936734+00	398426a6-e766-4b7e-894d-8860040a445d
 106277885919894158810	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	{"iss": "https://accounts.google.com", "sub": "106277885919894158810", "name": "Net", "email": "net599930@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "full_name": "Net", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLhHrDEpyzZihYjs04cErpiCrKJxHI4d4NC_7pqUIO1DFk4gw=s96-c", "provider_id": "106277885919894158810", "email_verified": true, "phone_verified": false}	google	2026-08-11 17:19:49.837655+00	2026-08-11 17:19:49.837723+00	2026-12-22 16:44:50.315997+00	ab2a6704-0d72-490c-9899-a05a62cd13a3
+104074141603743544306	90627bd1-c0d4-4034-b009-c59b570870da	{"iss": "https://accounts.google.com", "sub": "104074141603743544306", "name": "Varnelo", "email": "varnelo317@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "full_name": "Varnelo", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "provider_id": "104074141603743544306", "email_verified": true, "phone_verified": false}	google	2026-11-11 11:44:53.711553+00	2026-11-11 11:44:53.711631+00	2026-12-31 00:18:05.488537+00	62a59875-bb37-4e32-8c0b-ab915118b3c1
 108478393484619932694	883acf3c-a9ec-4297-b1ec-dc036ac933bd	{"iss": "https://accounts.google.com", "sub": "108478393484619932694", "name": "Yugene", "email": "yugenexy010@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocK4ZPUxynmK2f781cg9GINP5ObO63a2wItCcFspaKFFv9O4cnY=s96-c", "full_name": "Yugene", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocK4ZPUxynmK2f781cg9GINP5ObO63a2wItCcFspaKFFv9O4cnY=s96-c", "provider_id": "108478393484619932694", "email_verified": true, "phone_verified": false}	google	2026-12-14 12:33:45.322752+00	2026-12-14 12:33:45.322833+00	2026-12-14 12:33:45.322833+00	ce34943c-b1e7-4472-8e16-a60041eaed76
 110133921827169678987	fc7985b8-9375-40f0-8ee9-f13d75eb1d10	{"iss": "https://accounts.google.com", "sub": "110133921827169678987", "name": "Edna Perkins", "email": "ednaperkins.32153@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKO-PiabUWo9pAZOpnz4STZ4UQ-5A13O2XlPXzGTGKny8ZS2w=s96-c", "full_name": "Edna Perkins", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKO-PiabUWo9pAZOpnz4STZ4UQ-5A13O2XlPXzGTGKny8ZS2w=s96-c", "provider_id": "110133921827169678987", "email_verified": true, "phone_verified": false}	google	2026-10-30 04:42:51.131019+00	2026-10-30 04:42:51.131093+00	2026-10-30 04:42:51.131093+00	fa69719c-2475-4fa1-bef0-725875140a39
 115446694342961846776	2ad6e04d-006d-4a71-ad51-ca58040df9a8	{"iss": "https://accounts.google.com", "sub": "115446694342961846776", "name": "Vishal Reddy", "email": "vishalmanne48@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocIz19itYJwTnkWZdQNScHkXDLY6arVTvrX-02neBe4LRG6nxw=s96-c", "full_name": "Vishal Reddy", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocIz19itYJwTnkWZdQNScHkXDLY6arVTvrX-02neBe4LRG6nxw=s96-c", "provider_id": "115446694342961846776", "email_verified": true, "phone_verified": false}	google	2026-10-30 13:00:43.796576+00	2026-10-30 13:00:43.79665+00	2026-10-30 13:01:31.350482+00	9835e0f9-e158-460e-93a3-3e9656c2787c
-104074141603743544306	90627bd1-c0d4-4034-b009-c59b570870da	{"iss": "https://accounts.google.com", "sub": "104074141603743544306", "name": "Varnelo", "email": "varnelo317@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "full_name": "Varnelo", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL-TmNnVrANHc31fYdRHjKUCunG8fbB0kzwaTxftFT_FEnqXg=s96-c", "provider_id": "104074141603743544306", "email_verified": true, "phone_verified": false}	google	2026-11-11 11:44:53.711553+00	2026-11-11 11:44:53.711631+00	2026-11-11 11:44:53.711631+00	62a59875-bb37-4e32-8c0b-ab915118b3c1
 107407112028514233989	b6b14855-6e90-4bf1-a92b-5c27fcc383f8	{"iss": "https://accounts.google.com", "sub": "107407112028514233989", "name": "Star", "email": "star.stary028@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "full_name": "Star", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKb5N8qbNK6-D3RcJORcxW9mT2kjNdRiMIUd5jxjlap8-SkiN4=s96-c", "provider_id": "107407112028514233989", "email_verified": true, "phone_verified": false}	google	2026-12-17 02:56:01.307737+00	2026-12-17 02:56:01.308466+00	2026-12-17 02:56:01.308466+00	803c3563-2077-4252-82b1-c1c82c18e02b
 107418774436708427956	6b4f0435-3591-47f5-9d31-54781f3cae7a	{"iss": "https://accounts.google.com", "sub": "107418774436708427956", "name": "Loreena M", "email": "loreena.maas@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocL2mmWV1YLfLleuC6SXyONGiLcgHlBdDP-sCy9mr8c94v-WyYJ7=s96-c", "full_name": "Loreena M", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocL2mmWV1YLfLleuC6SXyONGiLcgHlBdDP-sCy9mr8c94v-WyYJ7=s96-c", "provider_id": "107418774436708427956", "email_verified": true, "phone_verified": false}	google	2026-12-12 15:00:38.588537+00	2026-12-12 15:00:38.588616+00	2026-12-12 15:00:38.588616+00	20efd2bf-e78d-4286-9916-7d3db94345e7
 104508877633006661616	b249485c-b7a9-40fd-bc98-776588cc987d	{"iss": "https://accounts.google.com", "sub": "104508877633006661616", "name": "P FT", "email": "ftp000000000@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKTvhQ0CJ8P7ajtEGjPjk7OSHmCuMoy_mBW6vqQqHuYtvVBKA=s96-c", "full_name": "P FT", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKTvhQ0CJ8P7ajtEGjPjk7OSHmCuMoy_mBW6vqQqHuYtvVBKA=s96-c", "provider_id": "104508877633006661616", "email_verified": true, "phone_verified": false}	google	2026-09-22 12:12:04.472959+00	2026-09-22 12:12:04.47385+00	2026-12-22 12:07:16.899801+00	f116d5ec-3fbb-4aff-b4d7-2522cfa372a9
 111962234819767947327	e99133f9-26e9-4c95-a85e-3723f3ca4297	{"iss": "https://accounts.google.com", "sub": "111962234819767947327", "name": "Thang Nguyen", "email": "tn407883@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "full_name": "Thang Nguyen", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLda8icepXjsEUtC4dbTdbWIV2gamQrETjRDNw82k0FMvvlDwQ=s96-c", "provider_id": "111962234819767947327", "email_verified": true, "phone_verified": false}	google	2026-12-21 23:09:18.273674+00	2026-12-21 23:09:18.273746+00	2026-12-21 23:09:18.273746+00	8cff581e-c3ed-4a0c-918a-d1dade27b016
-113966731598849692412	215928c5-9268-4e42-9560-3426b3b63a41	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	google	2026-08-13 16:34:33.385599+00	2026-08-13 16:34:33.385661+00	2026-12-22 12:01:57.845932+00	ff1afe59-ba60-4a0f-b040-0adca83df427
 109573993476016922808	97a5f597-94ac-4dbd-a776-461e8a3c657b	{"iss": "https://accounts.google.com", "sub": "109573993476016922808", "name": "Learn Spanish", "email": "learnspanish830@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "full_name": "Learn Spanish", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKOpt1NJz0pkKIu7LPY96MjIG-fI056e9_5BcbZK8Q-N_s00w=s96-c", "provider_id": "109573993476016922808", "email_verified": true, "phone_verified": false}	google	2026-12-22 12:44:03.298827+00	2026-12-22 12:44:03.298915+00	2026-12-22 12:44:03.298915+00	77c74683-87ac-4f1f-ba60-ee19a631ba91
 104114368808866856610	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	{"iss": "https://accounts.google.com", "sub": "104114368808866856610", "name": "Siti Patimah", "email": "sp7593003@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "full_name": "Siti Patimah", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocKYNJtRWO2JUNJ-_s_2oWPkOv54mmkxVMfSVKCLf-SpsTdZpA=s96-c", "provider_id": "104114368808866856610", "email_verified": true, "phone_verified": false}	google	2026-12-26 13:58:42.02946+00	2026-12-26 13:58:42.030233+00	2026-12-26 13:58:42.030233+00	155d5f97-922f-4668-884e-62e4653e6d86
 110910889269719464412	69c41882-8260-46dd-8248-e3f16412c404	{"iss": "https://accounts.google.com", "sub": "110910889269719464412", "name": "Hardik Padelkar", "email": "padelkarhardik@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "full_name": "Hardik Padelkar", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLqqB2ETZGelkn6rnPm8MNmkn-ctDZSOp7HhpcPHoDOO343KA=s96-c", "provider_id": "110910889269719464412", "email_verified": true, "phone_verified": false}	google	2026-12-27 21:38:27.360977+00	2026-12-27 21:38:27.361753+00	2026-12-27 21:38:27.361753+00	4b5f1a97-89dc-4be2-ac79-eb115221f0f0
 107212959562247825910	e1d57184-7090-4800-9d66-9bb892ba7a28	{"iss": "https://accounts.google.com", "sub": "107212959562247825910", "name": "Lamar Losy", "email": "losylamar8@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocIuHrtv_vWH9gzYbhHkZ31kZOSlsSBpuf54wHJ0sNxNJ2bXsg=s96-c", "full_name": "Lamar Losy", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocIuHrtv_vWH9gzYbhHkZ31kZOSlsSBpuf54wHJ0sNxNJ2bXsg=s96-c", "provider_id": "107212959562247825910", "email_verified": true, "phone_verified": false}	google	2026-12-28 21:15:51.660463+00	2026-12-28 21:15:51.661176+00	2026-12-28 21:15:51.661176+00	bd32e6b2-929e-487c-9675-5bf7a3308a0a
+113966731598849692412	215928c5-9268-4e42-9560-3426b3b63a41	{"iss": "https://accounts.google.com", "sub": "113966731598849692412", "name": "New Things", "email": "nthings778@gmail.com", "picture": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "full_name": "New Things", "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJ9fC0zCS-l_abRFnieQ2jTwFCjCFfXKs2FwA1gvXIXgy9JtA=s96-c", "provider_id": "113966731598849692412", "email_verified": true, "phone_verified": false}	google	2026-08-13 16:34:33.385599+00	2026-08-13 16:34:33.385661+00	2026-12-30 22:22:13.401784+00	ff1afe59-ba60-4a0f-b040-0adca83df427
 \.
 
 
@@ -160,8 +160,8 @@ b8373be1-287c-4e5b-8e6a-bb380db2cebf	ce7d15f3-d6c3-4b3d-9d93-8a29d6463e40	2026-0
 6e01311b-eb9c-4664-8462-86f4f21c65e0	78a889a2-77ed-4084-912b-825ac3ec4a68	2026-07-14 21:29:57.921579+00	2026-07-15 03:45:46.219674+00	\N	aal1	\N	2026-07-15 03:45:46.219551	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36	46.122.66.213	\N	\N	\N	\N	\N
 67934114-a680-4329-9655-02d314300c50	812d3580-0fda-4153-a95a-ee525eb036ef	2026-07-11 21:58:05.696872+00	2026-08-11 16:54:09.217626+00	\N	aal1	\N	2026-08-11 16:54:09.217507	Dart/3.12 (dart:io)	46.122.68.23	\N	\N	\N	\N	\N
 4c74b30a-7a55-49c5-9602-45aa63f2cd0f	9a569501-5d48-4347-86c9-af1ae3ecf848	2026-08-02 16:43:25.508157+00	2026-08-04 14:33:33.3588+00	\N	aal1	\N	2026-08-04 14:33:33.358678	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36	46.122.68.23	\N	\N	\N	\N	\N
-556796cc-7957-4986-bc91-58366529e728	e99133f9-26e9-4c95-a85e-3723f3ca4297	2026-12-21 23:09:18.297846+00	2026-12-29 14:02:03.827328+00	\N	aal1	\N	2026-12-29 14:02:03.826487	Dart/3.12 (dart:io)	171.229.117.249	\N	\N	\N	\N	\N
 b0532c57-b5dc-4d6b-b068-f9ba81f19bfa	557bc788-cc94-4bae-b085-9e3d2d9d08db	2026-07-19 19:06:24.581578+00	2026-07-23 18:08:55.402626+00	\N	aal1	\N	2026-07-23 18:08:55.402504	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36	46.122.66.213	\N	\N	\N	\N	\N
+556796cc-7957-4986-bc91-58366529e728	e99133f9-26e9-4c95-a85e-3723f3ca4297	2026-12-21 23:09:18.297846+00	2026-12-30 11:09:34.863701+00	\N	aal1	\N	2026-12-30 11:09:34.863582	Dart/3.12 (dart:io)	171.229.72.119	\N	\N	\N	\N	\N
 a408942a-29bc-4895-b13c-ee2ba76ea896	7c56c105-48c3-4ef7-bd63-79a7f7119fcb	2026-08-04 20:24:29.801422+00	2026-08-07 11:48:42.406857+00	\N	aal1	\N	2026-08-07 11:48:42.406704	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36	46.122.68.23	\N	\N	\N	\N	\N
 0654af1f-d185-4596-bd15-d1ecefbde8d6	ba3a20fc-8852-4f3c-bcde-15a0f571d3cd	2026-07-15 11:14:18.734503+00	2026-07-16 11:25:43.257448+00	\N	aal1	\N	2026-07-16 11:25:43.256687	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36	46.122.66.213	\N	\N	\N	\N	\N
 f868bad4-e139-4199-85bf-1968160a367c	b4bccc57-39f2-48ff-a63d-2f590207bf63	2026-07-11 21:36:43.634107+00	2026-07-16 12:07:01.712907+00	\N	aal1	\N	2026-07-16 12:07:01.712698	Dart/3.12 (dart:io)	46.122.66.213	\N	\N	\N	\N	\N
@@ -243,7 +243,8 @@ bd5f4f3e-2868-4f9c-9a0d-bcd238d818d7	797d13ab-2cf9-4b77-9921-fcec4121172d	2026-1
 d504bc04-7862-4b22-a7cd-3713e63ea2c8	c15e7f38-cc2a-4b8c-a624-9ba55bb60062	2026-12-26 13:58:42.055462+00	2026-12-26 13:58:42.055462+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	114.10.13.179	\N	\N	\N	\N	\N
 f17d3266-2e15-4a4e-8708-203eddd99d71	69c41882-8260-46dd-8248-e3f16412c404	2026-12-27 21:38:27.39027+00	2026-12-27 21:38:27.39027+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	152.59.13.117	\N	\N	\N	\N	\N
 24736842-6a8e-48d2-9d8f-acfbdb8240af	e1d57184-7090-4800-9d66-9bb892ba7a28	2026-12-28 21:15:51.688224+00	2026-12-28 21:15:51.688224+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	154.180.222.225	\N	\N	\N	\N	\N
-f52cadc7-5b51-4171-ba94-cecb721c7955	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-12-22 16:44:50.326426+00	2026-12-29 12:41:14.736954+00	\N	aal1	\N	2026-12-29 12:41:14.736838	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
+f52cadc7-5b51-4171-ba94-cecb721c7955	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-12-22 16:44:50.326426+00	2026-12-30 23:12:16.32931+00	\N	aal1	\N	2026-12-30 23:12:16.329178	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
+8cb51979-0ba3-470d-8108-896c1c1810b7	90627bd1-c0d4-4034-b009-c59b570870da	2026-12-31 00:18:05.520234+00	2026-12-31 00:18:05.520234+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	46.122.64.201	\N	\N	\N	\N	\N
 cfac4389-5d3d-4a46-afb5-274b2fb4ccd4	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 11:28:57.031813+00	2026-11-09 11:28:57.031813+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 c3c4dcfe-f6a1-4d82-8996-f459df80d28d	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 12:10:49.876859+00	2026-11-09 12:10:49.876859+00	\N	aal1	\N	\N	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
 ef065a7d-2b28-41eb-b441-7324fcc79ace	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	2026-11-09 12:43:21.286484+00	2026-11-09 14:16:22.57761+00	\N	aal1	\N	2026-11-09 14:16:22.576909	Dart/3.12 (dart:io)	46.122.71.238	\N	\N	\N	\N	\N
@@ -361,6 +362,7 @@ f52cadc7-5b51-4171-ba94-cecb721c7955	2026-12-22 16:44:50.35528+00	2026-12-22 16:
 d504bc04-7862-4b22-a7cd-3713e63ea2c8	2026-12-26 13:58:42.119304+00	2026-12-26 13:58:42.119304+00	oauth	f316e9da-ebff-46a0-a162-eef33ddfc5e3
 f17d3266-2e15-4a4e-8708-203eddd99d71	2026-12-27 21:38:27.456056+00	2026-12-27 21:38:27.456056+00	oauth	b54794f3-46cd-4dd3-84c6-24b8d5ba4c9b
 24736842-6a8e-48d2-9d8f-acfbdb8240af	2026-12-28 21:15:51.739814+00	2026-12-28 21:15:51.739814+00	oauth	1c9d5a98-2451-4395-816b-0588e2be5a02
+8cb51979-0ba3-470d-8108-896c1c1810b7	2026-12-31 00:18:05.60734+00	2026-12-31 00:18:05.60734+00	oauth	907d2744-2ac9-4c20-9382-ad11a741a7c1
 \.
 
 
@@ -919,9 +921,13 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	718	grna7zjw653u	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-27 01:26:03.940721+00	2026-12-28 17:42:17.126068+00	rsthevwaj3d3	f52cadc7-5b51-4171-ba94-cecb721c7955
 00000000-0000-0000-0000-000000000000	721	jxyim7dgjzsw	e1d57184-7090-4800-9d66-9bb892ba7a28	f	2026-12-28 21:15:51.71502+00	2026-12-28 21:15:51.71502+00	\N	24736842-6a8e-48d2-9d8f-acfbdb8240af
 00000000-0000-0000-0000-000000000000	720	4aznz7ewjuww	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-28 17:42:17.157807+00	2026-12-29 12:41:14.678983+00	grna7zjw653u	f52cadc7-5b51-4171-ba94-cecb721c7955
-00000000-0000-0000-0000-000000000000	722	helesjoxy7qd	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	f	2026-12-29 12:41:14.70514+00	2026-12-29 12:41:14.70514+00	4aznz7ewjuww	f52cadc7-5b51-4171-ba94-cecb721c7955
 00000000-0000-0000-0000-000000000000	706	znb6o4ddd2ew	e99133f9-26e9-4c95-a85e-3723f3ca4297	t	2026-12-21 23:09:18.322582+00	2026-12-29 14:02:03.767532+00	\N	556796cc-7957-4986-bc91-58366529e728
-00000000-0000-0000-0000-000000000000	723	zhxxdusq4asq	e99133f9-26e9-4c95-a85e-3723f3ca4297	f	2026-12-29 14:02:03.790872+00	2026-12-29 14:02:03.790872+00	znb6o4ddd2ew	556796cc-7957-4986-bc91-58366529e728
+00000000-0000-0000-0000-000000000000	723	zhxxdusq4asq	e99133f9-26e9-4c95-a85e-3723f3ca4297	t	2026-12-29 14:02:03.790872+00	2026-12-30 11:09:34.806333+00	znb6o4ddd2ew	556796cc-7957-4986-bc91-58366529e728
+00000000-0000-0000-0000-000000000000	724	2a6u4v67f2iq	e99133f9-26e9-4c95-a85e-3723f3ca4297	f	2026-12-30 11:09:34.835842+00	2026-12-30 11:09:34.835842+00	zhxxdusq4asq	556796cc-7957-4986-bc91-58366529e728
+00000000-0000-0000-0000-000000000000	722	helesjoxy7qd	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-29 12:41:14.70514+00	2026-12-30 15:05:12.103282+00	4aznz7ewjuww	f52cadc7-5b51-4171-ba94-cecb721c7955
+00000000-0000-0000-0000-000000000000	725	d3ul7llywbi2	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	t	2026-12-30 15:05:12.123752+00	2026-12-30 23:12:16.270805+00	helesjoxy7qd	f52cadc7-5b51-4171-ba94-cecb721c7955
+00000000-0000-0000-0000-000000000000	727	kvmqapxdqcbu	25b551c6-dc84-4971-baaf-b7cbe9c67f2c	f	2026-12-30 23:12:16.299897+00	2026-12-30 23:12:16.299897+00	d3ul7llywbi2	f52cadc7-5b51-4171-ba94-cecb721c7955
+00000000-0000-0000-0000-000000000000	729	uu3lgidxaalb	90627bd1-c0d4-4034-b009-c59b570870da	f	2026-12-31 00:18:05.553256+00	2026-12-31 00:18:05.553256+00	\N	8cb51979-0ba3-470d-8108-896c1c1810b7
 \.
 
 
@@ -1029,10 +1035,11 @@ e1d57184-7090-4800-9d66-9bb892ba7a28	losylamar8@gmail.com	Tomi Hwang	2026-12-28 
 -- Data for Name: ai_lookup_usage; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY "public"."ai_lookup_usage" ("user_id", "day", "count") FROM stdin;
-215928c5-9268-4e42-9560-3426b3b63a41	2026-12-22	3
-b249485c-b7a9-40fd-bc98-776588cc987d	2026-12-22	3
-97a5f597-94ac-4dbd-a776-461e8a3c657b	2026-12-22	3
+COPY "public"."ai_lookup_usage" ("user_id", "day", "count", "kind") FROM stdin;
+215928c5-9268-4e42-9560-3426b3b63a41	2026-12-22	3	word
+b249485c-b7a9-40fd-bc98-776588cc987d	2026-12-22	3	word
+97a5f597-94ac-4dbd-a776-461e8a3c657b	2026-12-22	3	word
+215928c5-9268-4e42-9560-3426b3b63a41	2026-12-30	2	word
 \.
 
 
@@ -3393,6 +3400,7 @@ a20e85d9-7983-4dcf-9326-80f315b93350	2026-12-21 13:51:57.889822+00	\N	next_featu
 489a2266-ac23-4df7-8584-6a22fb654e95	2026-12-14 11:18:17.871867+00	\N	next_feature	own_words	\N	round_end	0	1.1.2 (9)	android	t	\N
 648910b3-f5f9-454f-bbce-b712e3254907	2026-12-21 14:14:58.930847+00	\N	bug	\N	Where can I find the spelling PDF? I paid for it	more	1	1.2.0 (10)	android	t	\N
 6f931793-7506-48db-89bf-e59cbca78c4e	2026-12-28 10:29:17.291725+00	\N	next_feature	more_units	\N	round_end	2	1.2.0 (10)	android	t	\N
+fed84511-303e-4364-a4a9-4a6e518e4120	2026-12-30 17:33:58.658191+00	\N	next_feature	more_games	\N	round_end	2	1.2.0 (10)	android	t	\N
 \.
 
 
@@ -7014,13 +7022,13 @@ ddfb393b-d84f-4de1-a31e-30a558aaac1a	introductions	🤝 Introductions	5	vocabula
 4ad8d664-1387-45ed-9348-92dd48098380	Photography	📷 Photography	73	vocabulary	\N	t	f	t
 aaa71d1b-d6bb-415e-973a-ef081e0122d2	Job Interview	💼 Job Interview	81	vocabulary	\N	t	f	t
 b4bf6493-d311-4f31-ba82-dacab7e0e453	Asking for Directions	➡️ Asking for Directions	75	vocabulary	\N	t	f	t
-a6861659-f989-46bc-b8ee-e1c68ffdba61	↔️ Opposites 2	↔️ Opposites 2	\N	\N	\N	f	f	f
 1f2325c3-93cc-4e69-94b3-a8d244314da2	sunrise & sunset	🌅 Sunrise & Sunset	33	vocabulary	\N	f	f	t
 b835f73b-edb7-477d-b167-b4466f2e709a	🎒Classroom objects	🎒Classroom Objects	58	vocabulary	\N	t	f	t
 3ee3c465-331d-437b-a3f8-3279f9f6c175	Playing Musical Instruments	🎹 Playing Musical Instruments	74	vocabulary	\N	f	f	t
 93508dc7-f340-48ab-911e-6be864103bf2	🎂 Birthday	🎂 Birthday	92	vocabulary	\N	t	f	t
 77c403fd-741d-423f-9ea8-d282a52bf5a3	👥 Pronouns	\N	\N	\N	\N	t	t	f
 2c033211-0542-4d49-bff5-f5c42e65c7e0	days of a week	📆 Week days	22	vocabulary	\N	t	f	f
+a6861659-f989-46bc-b8ee-e1c68ffdba61	↔️ Opposites 2	↔️ Opposites 2	99	\N	\N	f	f	f
 cf651cf5-c17a-40a4-9e4c-d77fab0c8727	🌟 Compliments	\N	\N	\N	\N	f	t	f
 7cf109d1-6c12-48e6-8461-e266aedd9a6d	👨‍👩‍👧‍👦 Family	\N	\N	\N	\N	f	t	f
 5bd7de0a-6331-4173-94a9-87b19dd86460	compliments - looks	\N	\N	\N	\N	f	f	f
@@ -8484,6 +8492,8 @@ e1d57184-7090-4800-9d66-9bb892ba7a28	a1e2c065-7490-4f2f-a25e-789225b9d983	2026-1
 e1d57184-7090-4800-9d66-9bb892ba7a28	a1e2c065-7490-4f2f-a25e-789225b9d983	2026-12-19	9	{"r": 9}	{"k": 3, "r": 10, "s": 5}	\N	8	2	4	1	{"2": 2, "3": 1, "4": 7}	{"0": 1, "3": 1, "4": 3}	2026-12-28 21:21:27.737297+00
 e1d57184-7090-4800-9d66-9bb892ba7a28	a1e2c065-7490-4f2f-a25e-789225b9d983	2026-12-21	11	{"r": 11}	{"k": 3, "r": 10, "s": 5}	\N	7	0	7	0	{"4": 7}	{"4": 7}	2026-12-28 21:21:27.737325+00
 e1d57184-7090-4800-9d66-9bb892ba7a28	a1e2c065-7490-4f2f-a25e-789225b9d983	2026-12-27	3	{"r": 3}	{"k": 3, "r": 10, "s": 5}	\N	2	2	0	0	{"1": 1, "2": 1, "3": 1, "4": 1}	{}	2026-12-28 21:21:27.737352+00
+215928c5-9268-4e42-9560-3426b3b63a41	9f93a0d1-75eb-4250-a3b0-7a40e5b73bc5	2026-12-14	51	{"k": 3, "r": 40, "s": 8}	{"k": 3, "r": 10, "s": 5}	\N	19	0	4	0	{"1": 1, "2": 1, "3": 5, "4": 12}	{"3": 3, "4": 1}	2026-12-30 22:22:19.404441+00
+215928c5-9268-4e42-9560-3426b3b63a41	9f93a0d1-75eb-4250-a3b0-7a40e5b73bc5	2026-12-30	4	{"r": 4}	{"k": 3, "r": 10, "s": 5}	\N	5	0	2	0	{"2": 1, "3": 1, "4": 3}	{"2": 1, "4": 1}	2026-12-30 22:32:00.297776+00
 \.
 
 
@@ -8757,16 +8767,10 @@ fd7a6f33-1b42-40f9-b0f1-663e60124ee3	40c45244-0d21-4323-8772-e864d93e718c	1	1	20
 fd7a6f33-1b42-40f9-b0f1-663e60124ee3	7631b303-96d0-4acc-b5d8-b2e41c385a10	2	1	2026-10-04 12:11:54.491081+00	2026-10-04 12:11:54.261714+00	2026-10-04 12:11:54.261714+00	f	\N
 fd7a6f33-1b42-40f9-b0f1-663e60124ee3	a4c53bef-09c4-4812-aa4e-7622f3671ba0	3	1	2026-10-05 12:04:44.38852+00	2026-10-05 12:04:44.604341+00	2026-10-05 12:04:44.604341+00	f	\N
 fd7a6f33-1b42-40f9-b0f1-663e60124ee3	43b9b073-4932-4dab-b81d-81068aec8eaf	4	1	2026-10-05 12:06:10.017455+00	2026-10-05 12:06:10.599935+00	2026-10-05 12:06:10.599935+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	43b9b073-4932-4dab-b81d-81068aec8eaf	4	1	2026-10-14 13:35:46.215107+00	2026-10-14 13:35:48.555313+00	2026-10-14 13:35:48.555313+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	0d39ecf0-4c59-4dee-8960-5e2742d6f147	4	1	2026-10-14 13:35:49.011298+00	2026-10-14 13:35:51.902387+00	2026-10-14 13:35:51.902387+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	3b583729-4f78-4500-8f8e-5233f27a16be	4	1	2026-10-14 13:35:52.721769+00	2026-10-14 13:35:55.038883+00	2026-10-14 13:35:55.038883+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	e59ecc38-4645-4e44-9484-97b925497171	4	1	2026-10-14 13:35:58.757916+00	2026-10-14 13:36:01.088322+00	2026-10-14 13:36:01.088322+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	0668ab57-ce6c-4491-abc5-2fc5fd2b475a	4	1	2026-10-14 13:36:06.036966+00	2026-10-14 13:36:08.457686+00	2026-10-14 13:36:08.457686+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	f1296ab1-67b8-47cc-84d8-28168c1fc314	4	1	2026-10-14 13:36:08.948543+00	2026-10-14 13:36:11.305808+00	2026-10-14 13:36:11.305808+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	05814f0b-5390-4b98-b689-ae1ed953620b	4	1	2026-10-14 13:36:11.83832+00	2026-10-14 13:36:29.06229+00	2026-10-14 13:36:29.06229+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6b0bd3bf-a87a-4c2c-a368-731fba2d33e0	4	1	2026-10-14 13:36:11.83832+00	2026-10-14 13:36:29.06229+00	2026-10-14 13:36:29.06229+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	0195b084-4e4e-4fa5-8a98-4dd556bca0c7	4	1	2026-10-14 13:36:11.83832+00	2026-10-14 13:36:29.06229+00	2026-10-14 13:36:29.06229+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	9a823d89-75e7-42fc-b659-0cc512db39eb	4	1	2026-10-14 13:36:11.83832+00	2026-08-17 23:05:33.160467+00	2026-10-14 13:36:29.06229+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	09f563f1-9c89-40e1-9585-3d2442cdad63	4	1	2026-10-14 13:36:12.366363+00	2026-10-14 13:36:30.228405+00	2026-10-14 13:36:30.228405+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	2a89cf3d-ab4a-46a8-b2d3-b67f38748e20	4	1	2026-10-14 13:36:12.366363+00	2026-10-14 13:36:30.228405+00	2026-10-14 13:36:30.228405+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	871c70d9-d595-4f13-91c1-6ab15a4cf408	4	1	2026-10-14 13:36:12.366363+00	2026-10-14 13:36:30.228405+00	2026-10-14 13:36:30.228405+00	f	\N
@@ -8824,6 +8828,7 @@ fd7a6f33-1b42-40f9-b0f1-663e60124ee3	43b9b073-4932-4dab-b81d-81068aec8eaf	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	a4c53bef-09c4-4812-aa4e-7622f3671ba0	4	1	2026-10-21 19:37:53.423871+00	2026-10-14 13:35:43.089803+00	2026-10-21 19:38:01.966086+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	34243bf6-f018-4b2d-a935-ba7ec127b0b3	2	1	2026-10-26 20:27:11.050606+00	2026-10-14 16:11:39.56435+00	2026-10-26 20:27:14.215659+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	6b6675e0-ff0c-46c9-b1ab-d451bc097a88	3	1	2026-11-11 15:17:20.634447+00	2026-10-14 16:14:48.095808+00	2026-11-11 15:17:28.365151+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	0d39ecf0-4c59-4dee-8960-5e2742d6f147	4	1	2026-12-30 22:22:15.100607+00	2026-10-14 13:35:51.902387+00	2026-12-30 22:22:16.32646+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	92fe8165-5244-4c69-8919-96f9c0674ac1	4	1	2026-10-14 16:15:18.322077+00	2026-10-14 16:15:19.624304+00	2026-10-14 16:15:19.624304+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	5650c4da-5c80-4c79-8676-6d81bbcc0928	4	1	2026-10-15 09:37:56.885974+00	2026-10-15 09:38:08.538337+00	2026-10-15 09:38:08.538337+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	ca7084f9-31ef-4c57-a637-defd1863417d	4	1	2026-10-15 09:37:57.788462+00	2026-10-15 09:38:09.29203+00	2026-10-15 09:38:09.29203+00	f	\N
@@ -8972,14 +8977,11 @@ b249485c-b7a9-40fd-bc98-776588cc987d	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	8bc76026-d1c8-49f6-937d-450b0a19eaba	3	1	2026-10-21 19:10:33.034465+00	2026-10-21 19:10:34.238086+00	2026-10-21 19:10:34.238086+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	4eeb1c7c-0532-481f-ad71-7cf2a39ebdb3	4	1	2026-10-21 19:10:35.86824+00	2026-10-21 19:10:34.699801+00	2026-10-21 19:10:35.29781+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	cad0124d-882d-4d7c-a81a-076ae9031452	4	1	2026-10-21 19:14:54.760124+00	2026-10-21 19:14:56.849115+00	2026-10-21 19:14:56.849115+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	f5c21b2f-e9a3-4f5c-8d91-088ff25d2c29	4	1	2026-10-21 19:14:54.760124+00	2026-10-21 19:14:56.849115+00	2026-10-21 19:14:56.849115+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	199f4767-bf32-4fbe-b348-fe651008291d	1	1	2026-10-21 19:14:59.72797+00	2026-10-21 19:15:00.872374+00	2026-10-21 19:15:00.872374+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	c25d3152-bcd0-4112-903d-901968ec1d14	4	1	2026-10-21 19:15:04.885986+00	2026-10-21 19:15:06.022251+00	2026-10-21 19:15:06.022251+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	34d97983-01b2-4ac6-b9f4-f9cdd54f26db	4	1	2026-10-21 19:35:10.198044+00	2026-10-21 19:35:11.976341+00	2026-10-21 19:35:11.976341+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	c0f55cd4-fc31-46b6-8730-93e076a2dd73	4	1	2026-10-21 19:37:59.119356+00	2026-10-21 19:38:06.810385+00	2026-10-21 19:38:06.810385+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	2830825d-9c94-4d54-84a6-2ef180735925	4	1	2026-10-21 19:38:01.297384+00	2026-10-21 19:38:07.71135+00	2026-10-21 19:38:07.71135+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6c6d90c2-c302-427c-8f13-6b5ad646a4e3	4	1	2026-10-21 19:38:01.297384+00	2026-10-21 19:38:07.71135+00	2026-10-21 19:38:07.71135+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	f2d4f534-90e1-4708-9f49-e00cd5c14176	4	1	2026-10-21 19:38:02.943019+00	2026-10-21 19:38:08.875838+00	2026-10-21 19:38:08.875838+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	701dc331-2b55-4825-84d8-e916cd741585	4	1	2026-10-21 19:38:08.156609+00	2026-10-21 19:38:09.945398+00	2026-10-21 19:38:09.945398+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6b6675e0-ff0c-46c9-b1ab-d451bc097a88	4	1	2026-10-21 19:38:10.335503+00	2026-10-21 19:38:10.69409+00	2026-10-21 19:38:10.69409+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	20d33e84-aa7d-42c9-8da5-d5d70bf830f0	4	1	2026-10-21 19:38:12.088742+00	2026-10-21 19:38:18.426502+00	2026-10-21 19:38:18.426502+00	f	\N
@@ -8989,7 +8991,6 @@ b249485c-b7a9-40fd-bc98-776588cc987d	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	8cb977c6-a283-4879-bbb0-a7957ae728ab	4	1	2026-10-21 19:38:13.205826+00	2026-10-21 19:38:19.268505+00	2026-10-21 19:38:19.268505+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	5428d2e2-1ff8-4744-87f6-0173ed850199	4	1	2026-10-21 19:38:13.205826+00	2026-10-21 19:38:19.268505+00	2026-10-21 19:38:19.268505+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	c1372afb-7ab7-4fc4-b58f-1477339b6c87	4	1	2026-10-21 19:38:14.325678+00	2026-10-21 19:38:20.134721+00	2026-10-21 19:38:20.134721+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	ac844730-3e6b-4e47-8348-645efbda82b3	4	1	2026-10-21 19:38:14.325678+00	2026-10-21 19:38:20.134721+00	2026-10-21 19:38:20.134721+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	092087b3-4b38-43fe-a926-80a45e679953	4	1	2026-10-21 19:38:14.325678+00	2026-10-21 19:38:20.134721+00	2026-10-21 19:38:20.134721+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	2026-10-21 19:38:15.443995+00	2026-10-21 19:38:20.838949+00	2026-10-21 19:38:20.838949+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	12981808-bed6-4992-b253-683a9ce4e123	4	1	2026-10-21 19:38:16.654129+00	2026-10-21 19:38:21.459495+00	2026-10-21 19:38:21.459495+00	f	\N
@@ -9008,20 +9009,13 @@ b249485c-b7a9-40fd-bc98-776588cc987d	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	e650a236-b9bb-440f-bb62-ade8d1a185b5	4	1	2026-10-21 19:38:28.649038+00	2026-10-21 19:38:29.144445+00	2026-10-21 19:38:29.144445+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	bd9105e6-7ca2-40a4-9492-eb017ab53c49	4	1	2026-10-21 19:38:28.649038+00	2026-10-21 19:38:29.144445+00	2026-10-21 19:38:29.144445+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	38ecd1a2-8859-4a50-b4a3-591b2dfc2200	4	1	2026-10-21 19:38:29.995751+00	2026-10-21 19:38:29.857839+00	2026-10-21 19:38:29.857839+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	0656b9ed-e0b7-43eb-892e-e1a3588f81b6	4	1	2026-10-21 19:38:37.804572+00	2026-10-21 19:38:39.828196+00	2026-10-21 19:38:39.828196+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	34ab0b16-7b22-4c14-bb8d-56916acd1730	4	1	2026-10-21 19:38:37.804572+00	2026-10-21 19:38:39.828196+00	2026-10-21 19:38:39.828196+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	d3eb89d6-abff-44cd-8c2b-30a81efbb311	4	1	2026-10-21 19:38:37.804572+00	2026-10-21 19:38:39.828196+00	2026-10-21 19:38:39.828196+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	b44d3b6f-1986-4832-93bc-5c4d0148d578	4	1	2026-10-21 19:38:37.804572+00	2026-10-21 19:38:39.828196+00	2026-10-21 19:38:39.828196+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	d97480ca-3bda-4d09-87e1-19b8a14a2f7d	4	1	2026-10-21 19:38:40.538377+00	2026-10-21 19:38:41.435618+00	2026-10-21 19:38:41.435618+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6c4e3283-2c6c-4729-bd04-c24decee1951	4	1	2026-10-21 19:38:40.538377+00	2026-10-21 19:38:41.435618+00	2026-10-21 19:38:41.435618+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6854f448-1f2a-4b65-b756-a34bd714cf44	4	1	2026-10-21 19:38:40.538377+00	2026-10-21 19:38:41.435618+00	2026-10-21 19:38:41.435618+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	eecf011f-c90e-4c9f-9d23-96397096b2de	4	1	2026-10-21 19:38:45.428715+00	2026-10-21 19:38:47.244012+00	2026-10-21 19:38:47.244012+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	c0cb144c-8745-481d-81f6-907a6d55acc5	4	1	2026-10-21 19:38:45.428715+00	2026-10-21 19:38:47.244012+00	2026-10-21 19:38:47.244012+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	bb16404f-718e-4aa4-ba8d-79f14a3e1dd8	4	1	2026-10-21 19:38:45.428715+00	2026-10-21 19:38:47.244012+00	2026-10-21 19:38:47.244012+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	4f1ea486-0155-4643-9757-12e3bc1e8e4f	4	1	2026-10-21 19:38:57.259082+00	2026-10-21 19:38:59.282007+00	2026-10-21 19:38:59.282007+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	c0a76c22-36cf-4045-8ddd-59b19347717c	4	1	2026-10-21 19:38:57.259082+00	2026-10-21 19:38:59.282007+00	2026-10-21 19:38:59.282007+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	1e9d4f3a-566c-41ae-b280-5fd5dcd106d7	4	1	2026-10-21 19:38:57.259082+00	2026-10-21 19:38:59.282007+00	2026-10-21 19:38:59.282007+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	72c2d681-1858-49d8-8fd1-5274b1d5f264	4	1	2026-10-21 19:39:09.223104+00	2026-10-21 19:39:11.395806+00	2026-10-21 19:39:11.395806+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	98b25819-0a67-4177-a051-2b36ac7ad75f	4	1	2026-10-21 19:39:13.662072+00	2026-10-21 19:39:15.636802+00	2026-10-21 19:39:15.636802+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	4c70c637-dd58-4d54-9928-127b049a7556	4	1	2026-10-21 19:41:09.288778+00	2026-10-21 19:41:11.090494+00	2026-10-21 19:41:11.090494+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	7e0a55f0-3037-461d-a0b2-d14d0105f5c5	4	1	2026-10-21 19:41:09.288778+00	2026-10-21 19:41:11.090494+00	2026-10-21 19:41:11.090494+00	f	\N
@@ -9035,6 +9029,7 @@ b249485c-b7a9-40fd-bc98-776588cc987d	87e4edd9-7f2b-4759-8390-d0ed78320da3	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	380b1879-2aed-4aba-ad15-f2d428498779	4	1	2026-10-21 19:41:23.074426+00	2026-10-21 19:41:24.875553+00	2026-10-21 19:41:24.875553+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	8d397b9a-7937-41ee-a6bb-cdadd0139335	4	1	2026-10-21 19:41:34.671946+00	2026-10-21 19:41:36.955716+00	2026-10-21 19:41:36.955716+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	554e0cae-41f2-4b5f-8de4-13337aa67615	4	1	2026-10-21 19:41:38.695093+00	2026-10-21 19:41:40.661017+00	2026-10-21 19:41:40.661017+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	f2d4f534-90e1-4708-9f49-e00cd5c14176	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:08.875838+00	2026-12-30 22:22:16.32646+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	b0f62ee6-b49a-4448-9971-bde162966f9a	4	1	2026-10-21 19:41:45.961571+00	2026-10-21 19:41:48.015832+00	2026-10-21 19:41:48.015832+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	4078fbce-8b37-4922-9f03-111b70c84bfb	4	1	2026-10-21 19:41:49.985233+00	2026-10-21 19:41:52.539915+00	2026-10-21 19:41:52.539915+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	daf1915b-d6e7-49da-9a35-76d8dc12efe9	4	1	2026-10-21 19:41:49.985233+00	2026-10-21 19:41:52.539915+00	2026-10-21 19:41:52.539915+00	f	\N
@@ -9313,6 +9308,26 @@ e1d57184-7090-4800-9d66-9bb892ba7a28	df4663c1-3369-435c-8f7f-ebaee62a1cf7	4	1	20
 e1d57184-7090-4800-9d66-9bb892ba7a28	559e715f-2361-4379-a466-77d6d1209206	4	1	2026-12-28 21:15:51.456476+00	2026-12-28 21:16:27.813253+00	2026-12-28 21:16:27.813253+00	f	\N
 e1d57184-7090-4800-9d66-9bb892ba7a28	84d708a1-1449-48fe-8e11-161065f50fc4	4	1	2026-12-28 21:15:51.456476+00	2026-12-28 21:16:27.813253+00	2026-12-28 21:16:27.813253+00	f	\N
 e1d57184-7090-4800-9d66-9bb892ba7a28	72e43458-4000-4ad3-b0e7-a8eae234ace7	4	1	2026-12-28 21:15:51.456476+00	2026-12-28 21:16:27.813253+00	2026-12-28 21:16:27.813253+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	3b583729-4f78-4500-8f8e-5233f27a16be	4	1	2026-12-30 22:22:15.100607+00	2026-10-14 13:35:55.038883+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	05814f0b-5390-4b98-b689-ae1ed953620b	2	1	2026-12-30 22:22:15.100607+00	2026-10-14 13:36:29.06229+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	43b9b073-4932-4dab-b81d-81068aec8eaf	3	1	2026-12-30 22:22:15.100607+00	2026-10-14 13:35:48.555313+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	e59ecc38-4645-4e44-9484-97b925497171	1	1	2026-12-30 22:22:15.100607+00	2026-10-14 13:36:01.088322+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	9a823d89-75e7-42fc-b659-0cc512db39eb	4	1	2026-12-30 22:22:15.100607+00	2026-08-17 23:05:33.160467+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	c0f55cd4-fc31-46b6-8730-93e076a2dd73	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:06.810385+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	f5c21b2f-e9a3-4f5c-8d91-088ff25d2c29	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:14:56.849115+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	c4beb48c-a30b-41b7-bfcc-1287b9fbb1a3	4	1	2026-12-30 22:22:15.100607+00	2026-12-30 22:22:16.32646+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	eecf011f-c90e-4c9f-9d23-96397096b2de	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:47.244012+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	0656b9ed-e0b7-43eb-892e-e1a3588f81b6	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:39.828196+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	34ab0b16-7b22-4c14-bb8d-56916acd1730	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:39.828196+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	d3eb89d6-abff-44cd-8c2b-30a81efbb311	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:39.828196+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	b44d3b6f-1986-4832-93bc-5c4d0148d578	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:39.828196+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	ac844730-3e6b-4e47-8348-645efbda82b3	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:20.134721+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	72c2d681-1858-49d8-8fd1-5274b1d5f264	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:39:11.395806+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	c0a76c22-36cf-4045-8ddd-59b19347717c	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:59.282007+00	2026-12-30 22:22:16.32646+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	c1e61f84-0229-4ae1-85ac-5278c1300232	1	1	2026-12-30 22:27:55.505051+00	2026-12-30 22:27:55.505051+00	2026-12-30 22:27:55.505051+00	t	2026-12-30 22:27:55.505051+00
+215928c5-9268-4e42-9560-3426b3b63a41	c8736c6b-c84e-46d8-bd1d-f0e3ada0bb5e	4	1	2026-12-30 22:31:57.863717+00	2026-12-30 22:31:59.250434+00	2026-12-30 22:31:59.250434+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	a34549b7-4054-49cb-b1df-d8360a177721	4	1	2026-12-30 22:31:57.863717+00	2026-12-30 22:31:59.250434+00	2026-12-30 22:31:59.250434+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	b1bb4dba-cd94-4cba-897d-f1a50b087d64	4	1	2026-12-30 22:31:57.863717+00	2026-12-30 22:31:59.250434+00	2026-12-30 22:31:59.250434+00	f	\N
 \.
 
 
@@ -9324,6 +9339,7 @@ COPY "public"."user_words" ("id", "user_id", "thai", "phonetic", "created_at", "
 f40d9dab-ed50-45ea-82be-3292e22b2255	215928c5-9268-4e42-9560-3426b3b63a41	ทุเรียน	tu rian	2026-12-22 12:00:36.135807+00	2026-12-22 12:00:36.135807+00
 573d37d2-d1c5-4429-ad3f-4bcd6b984b83	b249485c-b7a9-40fd-bc98-776588cc987d	ทุเรียน	tú-riian	2026-12-22 12:09:32.156723+00	2026-12-22 12:09:32.156723+00
 b85b3e74-ac5a-4b49-8262-d560c40a0152	97a5f597-94ac-4dbd-a776-461e8a3c657b	ยอม	yom	2026-12-22 13:12:54.582732+00	2026-12-22 13:12:54.582732+00
+16a0f15e-bc56-49fb-9a6f-8409cfce7c17	215928c5-9268-4e42-9560-3426b3b63a41	การเฉลิมฉลอง	gaan chà-lěrm chà-lŏng	2026-12-30 22:23:05.075022+00	2026-12-30 22:23:05.075022+00
 \.
 
 
@@ -9332,9 +9348,10 @@ b85b3e74-ac5a-4b49-8262-d560c40a0152	97a5f597-94ac-4dbd-a776-461e8a3c657b	ยอ
 --
 
 COPY "public"."user_definitions" ("id", "user_id", "word_id", "user_word_id", "english", "part_of_speech", "notes", "position", "rating", "review_count", "last_reviewed_at", "bookmarked", "bookmarked_at", "created_at", "updated_at") FROM stdin;
-a8b90bd3-ccee-4eab-9749-a89f5c388ca2	215928c5-9268-4e42-9560-3426b3b63a41	\N	f40d9dab-ed50-45ea-82be-3292e22b2255	durian	\N	\N	0	\N	0	\N	f	\N	2026-12-22 12:00:36.14035+00	2026-12-22 12:00:36.14035+00
 245f0f13-283f-455e-b897-8dffbd3e4b19	b249485c-b7a9-40fd-bc98-776588cc987d	\N	573d37d2-d1c5-4429-ad3f-4bcd6b984b83	durian	noun	a tropical fruit with a strong odor	0	\N	0	\N	f	\N	2026-12-22 12:09:32.159944+00	2026-12-22 12:09:32.159944+00
 40a511d9-f1ee-4d45-baea-1963b3bae76b	97a5f597-94ac-4dbd-a776-461e8a3c657b	\N	b85b3e74-ac5a-4b49-8262-d560c40a0152	to give up / to agree / give in / yield / allow / accept	\N	\N	0	3	1	2026-12-22 13:26:03.558261+00	f	\N	2026-12-22 13:12:54.585712+00	2026-12-22 13:26:03.558261+00
+a8b90bd3-ccee-4eab-9749-a89f5c388ca2	215928c5-9268-4e42-9560-3426b3b63a41	\N	f40d9dab-ed50-45ea-82be-3292e22b2255	durian	\N	\N	0	2	1	2026-12-30 22:26:08.881169+00	f	\N	2026-12-22 12:00:36.14035+00	2026-12-30 22:26:08.881169+00
+d02038dd-a18d-47af-a6a2-3cf3dd9d93e1	215928c5-9268-4e42-9560-3426b3b63a41	\N	16a0f15e-bc56-49fb-9a6f-8409cfce7c17	celebration	noun	\N	0	3	1	2026-12-30 22:26:09.833629+00	f	\N	2026-12-30 22:23:05.084152+00	2026-12-30 22:26:09.833629+00
 \.
 
 
@@ -9675,11 +9692,17 @@ COPY "public"."user_item_practice" ("user_id", "item_key", "practiced_at") FROM 
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	w:2dc05302-bc77-4116-b529-1d86150c5709	2026-12-13 19:24:41.772955+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	s:51884d60-0eb1-4a62-b9c1-8b58ee50a3af	2026-12-13 19:24:46.163495+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	s:5105d2c7-c5ad-44da-9d5a-937738f6105b	2026-12-14 10:53:13.018927+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:1deb44ed-96d5-43b8-a912-6f869403ec07	2026-12-14 10:26:19.703888+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:2ac2599f-1933-4cac-835f-4e6a43121b37	2026-12-14 10:10:25.353928+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:36cdb74a-854a-4711-a39d-00d79b8d4d5d	2026-12-14 10:16:56.87403+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:3ba2e787-da94-4c20-9546-640efb2de8c9	2026-12-14 10:17:02.388503+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	w:da5bee71-61a5-44cf-bec0-09ce8850bb19	2026-12-14 10:54:12.080222+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	w:883d57b8-7c8c-4f05-8fa8-72d2c001ccf0	2026-12-14 10:54:12.526781+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	w:360d19e0-c3aa-4fa9-a5d6-69a9a1008ee4	2026-12-14 10:54:13.106945+00
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	w:fa1f01bc-71af-4121-bc84-39d0938e1778	2026-12-14 10:54:12.83079+00
 883acf3c-a9ec-4297-b1ec-dc036ac933bd	w:fcd5c518-3368-4e51-9050-926a11975a02	2026-12-14 12:34:16.563745+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:619d07ee-c770-4a3d-8072-f2b6a8f83547	2026-12-14 10:18:31.551421+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:6825ed96-da1a-4a87-bcb6-691410c41671	2026-12-14 10:16:58.587533+00
 e99133f9-26e9-4c95-a85e-3723f3ca4297	w:fcd5c518-3368-4e51-9050-926a11975a02	2026-12-21 23:10:53.106028+00
 97a5f597-94ac-4dbd-a776-461e8a3c657b	s:ae1b2825-76b6-42fd-9425-5ea212486970	2026-12-22 13:25:57.044766+00
 97a5f597-94ac-4dbd-a776-461e8a3c657b	w:654a9d18-dc13-42ea-b643-3ef98967e097	2026-12-22 13:26:00.975394+00
@@ -9725,6 +9748,30 @@ e1d57184-7090-4800-9d66-9bb892ba7a28	w:cbcbcd9f-406a-40e0-a44c-a73c93ed47a8	2026
 e1d57184-7090-4800-9d66-9bb892ba7a28	w:f7f3e0c2-f79e-4b96-a794-681e60f620cc	2026-12-18 15:46:02.129806+00
 e1d57184-7090-4800-9d66-9bb892ba7a28	w:fcd5c518-3368-4e51-9050-926a11975a02	2026-12-27 11:51:46.26936+00
 e1d57184-7090-4800-9d66-9bb892ba7a28	w:fdfb1930-06b3-4603-bb03-71f4158f53f7	2026-12-21 21:24:49.591997+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:75552068-b8f5-47e3-959e-b17744719375	2026-12-14 10:16:52.991308+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:9cbff467-d7e1-4f70-8b64-d71637374255	2026-12-14 10:17:56.619692+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:c305b49d-499a-4d69-96ff-8be56196d7e1	2026-12-14 10:18:17.700542+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:04667276-4637-4cce-819a-e48ac5137338	2026-12-14 09:47:58.76443+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:360d19e0-c3aa-4fa9-a5d6-69a9a1008ee4	2026-12-14 10:23:06.595442+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:3a8e2fff-819e-40ac-ab11-685cc10b596e	2026-12-14 10:10:22.854686+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:494f3ec2-2e6d-4522-965b-34b2df97d72d	2026-12-14 10:11:31.396014+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:750af5d8-28b4-4781-9031-40458a193a22	2026-12-14 10:27:22.764466+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:76e44c2c-7bdc-461f-823f-d9baf205cace	2026-12-14 09:48:06.464196+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:775a27be-b2c3-4073-9117-e5562bdfca0f	2026-12-14 09:48:16.822313+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:7e3e114a-8cfd-4fc1-9344-ada5076b1ac5	2026-12-14 09:48:08.920442+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:883d57b8-7c8c-4f05-8fa8-72d2c001ccf0	2026-12-14 10:23:04.787057+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:af93382a-4bd6-452b-9e2c-668dc76d14cf	2026-12-14 09:48:14.40348+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:bf863096-53ad-4de5-b2b8-4e89b4089fcb	2026-12-14 09:48:00.678526+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:cc071945-2585-4603-978c-8a3b1fc0faef	2026-12-14 10:27:46.295627+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:da5bee71-61a5-44cf-bec0-09ce8850bb19	2026-12-14 10:22:25.173758+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:f547e810-8f59-432b-b0a1-1032ba0a029a	2026-12-14 09:48:19.881529+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:f7f3e0c2-f79e-4b96-a794-681e60f620cc	2026-12-14 09:48:03.620274+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:fa1f01bc-71af-4121-bc84-39d0938e1778	2026-12-14 10:23:03.178324+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:fcd5c518-3368-4e51-9050-926a11975a02	2026-12-14 09:48:11.775324+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:fdfb1930-06b3-4603-bb03-71f4158f53f7	2026-12-14 09:48:22.46983+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:16a0f15e-bc56-49fb-9a6f-8409cfce7c17	2026-12-30 22:26:09.837918+00
+215928c5-9268-4e42-9560-3426b3b63a41	w:f40d9dab-ed50-45ea-82be-3292e22b2255	2026-12-30 22:26:08.900172+00
+215928c5-9268-4e42-9560-3426b3b63a41	s:6315dcae-bfdf-4247-9549-deb3e509a826	2026-12-30 22:31:57.857032+00
 \.
 
 
@@ -10029,7 +10076,7 @@ b249485c-b7a9-40fd-bc98-776588cc987d	90f284a5-200c-4ad7-88c8-fd7f79450ced	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	b7f42b93-b49f-45ae-b4cf-8e30b8119dc5	4	1	2026-10-21 19:37:59.118295+00	2026-10-21 19:38:05.992593+00	2026-10-21 19:38:05.992593+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	90f284a5-200c-4ad7-88c8-fd7f79450ced	4	1	2026-10-21 19:38:16.65277+00	2026-10-21 19:38:21.161575+00	2026-10-21 19:38:21.161575+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	5945ce1a-b5c6-493a-8627-bebaafe0592e	4	1	2026-10-21 19:38:25.454389+00	2026-10-21 19:38:25.729574+00	2026-10-21 19:38:25.729574+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	619d07ee-c770-4a3d-8072-f2b6a8f83547	4	1	2026-10-21 19:38:37.802686+00	2026-10-21 19:38:39.29948+00	2026-10-21 19:38:39.29948+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	619d07ee-c770-4a3d-8072-f2b6a8f83547	4	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:39.29948+00	2026-12-30 22:22:16.727565+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	2de9ad49-d28e-42d0-b257-38543e03988f	4	1	2026-10-21 19:38:01.296101+00	2026-10-21 19:38:07.225415+00	2026-10-21 19:38:07.225415+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	484b551d-cefc-4c20-9e82-e073b1828978	4	1	2026-10-21 19:38:12.087415+00	2026-10-21 19:38:18.116887+00	2026-10-21 19:38:18.116887+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	ca905226-6ae6-4de0-b59b-b4f57feecd7e	4	1	2026-10-21 19:38:22.014055+00	2026-10-21 19:38:22.225322+00	2026-10-21 19:38:22.225322+00	f	\N
@@ -10037,9 +10084,9 @@ b249485c-b7a9-40fd-bc98-776588cc987d	90f284a5-200c-4ad7-88c8-fd7f79450ced	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	75552068-b8f5-47e3-959e-b17744719375	4	1	2026-10-21 19:38:40.537098+00	2026-10-21 19:38:40.809035+00	2026-10-21 19:38:40.809035+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	94f7ca91-9d15-4d06-ad6b-28690ee0a025	4	1	2026-10-21 19:38:01.827038+00	2026-10-21 19:38:07.985896+00	2026-10-21 19:38:07.985896+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	fc370890-c3b4-44e8-a05d-55c6a698ed8b	4	1	2026-10-21 19:38:13.202617+00	2026-10-21 19:38:18.934186+00	2026-10-21 19:38:18.934186+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	9cbff467-d7e1-4f70-8b64-d71637374255	4	1	2026-10-21 19:38:22.686859+00	2026-10-21 19:38:23.206183+00	2026-10-21 19:38:23.206183+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	9b116210-dc93-42d6-9a56-9509d699c445	4	1	2026-10-21 19:38:27.626241+00	2026-10-21 19:38:27.459349+00	2026-10-21 19:38:27.459349+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	3ba2e787-da94-4c20-9546-640efb2de8c9	4	1	2026-10-21 19:38:45.427011+00	2026-10-21 19:38:46.9201+00	2026-10-21 19:38:46.9201+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	3ba2e787-da94-4c20-9546-640efb2de8c9	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:46.9201+00	2026-12-30 22:22:16.727565+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	9cbff467-d7e1-4f70-8b64-d71637374255	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:38:23.206183+00	2026-12-30 22:22:16.727565+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	14f7bbb3-ecf5-4a08-ada4-1e160f544976	4	1	2026-10-21 19:38:02.941896+00	2026-10-21 19:38:08.405584+00	2026-10-21 19:38:08.405584+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	426a0a7e-e4b3-4880-96b2-95888769984d	4	1	2026-10-21 19:38:08.155304+00	2026-10-21 19:38:09.296413+00	2026-10-21 19:38:09.296413+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	a467fea2-ef7e-497b-ade5-6e76469154dd	4	1	2026-10-21 19:38:10.334257+00	2026-10-21 19:38:10.403735+00	2026-10-21 19:38:10.403735+00	f	\N
@@ -10051,7 +10098,6 @@ b249485c-b7a9-40fd-bc98-776588cc987d	90f284a5-200c-4ad7-88c8-fd7f79450ced	4	1	20
 215928c5-9268-4e42-9560-3426b3b63a41	08e2f88a-4285-4842-b045-791b8fdc2ba9	4	1	2026-10-21 19:38:24.932841+00	2026-10-21 19:38:24.972656+00	2026-10-21 19:38:24.972656+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	dd398462-a44f-46b4-944f-6e8a88407c0f	4	1	2026-10-21 19:38:29.994592+00	2026-10-21 19:38:29.562945+00	2026-10-21 19:38:29.562945+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	6825ed96-da1a-4a87-bcb6-691410c41671	4	1	2026-10-21 19:38:57.257452+00	2026-10-21 19:38:58.801646+00	2026-10-21 19:38:58.801646+00	f	\N
-215928c5-9268-4e42-9560-3426b3b63a41	c305b49d-499a-4d69-96ff-8be56196d7e1	4	1	2026-10-21 19:39:09.221428+00	2026-10-21 19:39:10.754992+00	2026-10-21 19:39:10.754992+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	36cdb74a-854a-4711-a39d-00d79b8d4d5d	4	1	2026-10-21 19:39:13.660346+00	2026-10-21 19:39:15.164582+00	2026-10-21 19:39:15.164582+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	aeffd153-92fa-453b-bd15-4b3a7e61ce4d	4	1	2026-10-21 19:40:59.926018+00	2026-10-21 19:41:01.682669+00	2026-10-21 19:41:01.682669+00	f	\N
 215928c5-9268-4e42-9560-3426b3b63a41	b478a907-14d1-4b4c-b79e-3ed31e7aa7ae	4	1	2026-10-21 19:41:02.403236+00	2026-10-21 19:41:03.59922+00	2026-10-21 19:41:03.59922+00	f	\N
@@ -10121,6 +10167,7 @@ b249485c-b7a9-40fd-bc98-776588cc987d	90f284a5-200c-4ad7-88c8-fd7f79450ced	4	1	20
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	bf36137b-96c0-4f94-8932-1a9939e3f7f4	4	1	2026-10-26 22:28:19.025127+00	2026-10-26 22:28:22.292325+00	2026-10-26 22:28:22.292325+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	5084e3f8-7e66-4c3e-bdb3-deacdc4f1720	4	1	2026-10-26 22:28:22.156064+00	2026-10-26 22:28:25.415758+00	2026-10-26 22:28:25.415758+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	47a265d8-5c8e-42e8-a48d-003254a126fe	4	1	2026-10-26 22:28:38.678325+00	2026-10-26 22:28:41.487371+00	2026-10-26 22:28:41.487371+00	f	\N
+215928c5-9268-4e42-9560-3426b3b63a41	c305b49d-499a-4d69-96ff-8be56196d7e1	3	1	2026-12-30 22:22:15.100607+00	2026-10-21 19:39:10.754992+00	2026-12-30 22:22:16.727565+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	e4c8c6df-430d-4639-a606-9cd61eb1f472	4	1	2026-10-26 22:28:44.56123+00	2026-10-26 22:28:47.856867+00	2026-10-26 22:28:47.856867+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	6375bdf3-93a0-4e0b-959c-6db7ef8bb497	4	1	2026-10-26 22:28:46.656624+00	2026-10-26 22:28:48.425817+00	2026-10-26 22:28:48.425817+00	f	\N
 25b551c6-dc84-4971-baaf-b7cbe9c67f2c	8f46ec66-c16c-44e1-9997-e224ee34b77e	4	1	2026-10-26 22:28:48.115332+00	2026-10-26 22:28:51.879829+00	2026-10-26 22:28:51.879829+00	f	\N
@@ -10333,6 +10380,7 @@ COPY "public"."user_sentence_spelling" ("user_id", "sentence_id", "mode", "best_
 
 COPY "public"."user_sentences" ("id", "user_id", "thai", "english", "phonetics", "notes", "rating", "review_count", "last_reviewed_at", "bookmarked", "bookmarked_at", "created_at", "updated_at") FROM stdin;
 ae1b2825-76b6-42fd-9425-5ea212486970	97a5f597-94ac-4dbd-a776-461e8a3c657b	ถึงจะเหนื่อย แต่ฉันก็ไม่ยอมแพ้	Even though I'm tired, I won't give up.	\N	\N	2	1	2026-12-22 13:25:57.037113+00	f	\N	2026-12-22 13:12:54.588114+00	2026-12-22 13:25:57.037113+00
+6315dcae-bfdf-4247-9549-deb3e509a826	215928c5-9268-4e42-9560-3426b3b63a41	ครอบครัวคุณมีกี่คน	How many people are in your family?	\N	Casual or polite.	4	1	2026-12-30 22:31:57.85224+00	f	\N	2026-12-30 22:31:52.047296+00	2026-12-30 22:31:57.85224+00
 \.
 
 
@@ -10350,6 +10398,11 @@ d70dcfa6-be83-441b-bdf6-f916f781b699	97a5f597-94ac-4dbd-a776-461e8a3c657b	ae1b28
 d16d6b39-37ab-45ba-b5d3-1c81906756b5	97a5f597-94ac-4dbd-a776-461e8a3c657b	ae1b2825-76b6-42fd-9425-5ea212486970	6	05814f0b-5390-4b98-b689-ae1ed953620b	\N	
 ea7cff2f-50ca-418a-b20b-39b9b27e64ac	97a5f597-94ac-4dbd-a776-461e8a3c657b	ae1b2825-76b6-42fd-9425-5ea212486970	7	\N	40a511d9-f1ee-4d45-baea-1963b3bae76b	
 b7b52723-e33e-48c7-835b-907a03018b48	97a5f597-94ac-4dbd-a776-461e8a3c657b	ae1b2825-76b6-42fd-9425-5ea212486970	8	7d7f6e7d-092f-41a3-aa5c-2c7c0627455f	\N	
+8fe03ce3-234b-4aff-a17b-59bc725593bf	215928c5-9268-4e42-9560-3426b3b63a41	6315dcae-bfdf-4247-9549-deb3e509a826	0	c8736c6b-c84e-46d8-bd1d-f0e3ada0bb5e	\N	
+fce8f719-ceaa-44e1-ab04-9ee33432aada	215928c5-9268-4e42-9560-3426b3b63a41	6315dcae-bfdf-4247-9549-deb3e509a826	1	d97480ca-3bda-4d09-87e1-19b8a14a2f7d	\N	
+5043c31b-412e-4c52-add8-a8ea0acea489	215928c5-9268-4e42-9560-3426b3b63a41	6315dcae-bfdf-4247-9549-deb3e509a826	2	a34549b7-4054-49cb-b1df-d8360a177721	\N	
+28199103-cb3b-4302-a5f2-f21b32e4200d	215928c5-9268-4e42-9560-3426b3b63a41	6315dcae-bfdf-4247-9549-deb3e509a826	3	b1bb4dba-cd94-4cba-897d-f1a50b087d64	\N	
+47572970-905f-4da7-affc-a9597ff3bae0	215928c5-9268-4e42-9560-3426b3b63a41	6315dcae-bfdf-4247-9549-deb3e509a826	4	a98d2ec9-3a9c-4f0e-9031-da7840ff5c27	\N	
 \.
 
 
@@ -10387,6 +10440,7 @@ e1d57184-7090-4800-9d66-9bb892ba7a28	59246c16-40c3-4222-8687-05156f432549	t	2026
 
 COPY "public"."user_tags" ("id", "user_id", "name", "position", "created_at", "updated_at") FROM stdin;
 be1872f3-250f-4e8a-a741-ec4c3dd86b04	97a5f597-94ac-4dbd-a776-461e8a3c657b	Tag1	0	2026-12-22 13:32:57.48573+00	2026-12-22 13:32:57.48573+00
+becd1231-f147-4ab1-8557-eb5afb1c156f	215928c5-9268-4e42-9560-3426b3b63a41	food	0	2026-12-30 22:27:18.720235+00	2026-12-30 22:27:18.720235+00
 \.
 
 
@@ -10395,6 +10449,8 @@ be1872f3-250f-4e8a-a741-ec4c3dd86b04	97a5f597-94ac-4dbd-a776-461e8a3c657b	Tag1	0
 --
 
 COPY "public"."user_tag_items" ("id", "user_id", "user_tag_id", "tag_id", "definition_id", "user_definition_id", "position", "created_at", "sentence_id", "user_sentence_id") FROM stdin;
+6cad3d48-6fb4-41df-b13d-1806acbb24b0	215928c5-9268-4e42-9560-3426b3b63a41	becd1231-f147-4ab1-8557-eb5afb1c156f	\N	\N	a8b90bd3-ccee-4eab-9749-a89f5c388ca2	0	2026-12-30 22:27:18.732172+00	\N	\N
+af174f67-82f2-4daa-814a-77b9a8ae0f9f	215928c5-9268-4e42-9560-3426b3b63a41	becd1231-f147-4ab1-8557-eb5afb1c156f	\N	c1e61f84-0229-4ae1-85ac-5278c1300232	\N	1	2026-12-30 22:28:23.116387+00	\N	\N
 \.
 
 
@@ -10522,6 +10578,11 @@ b249485c-b7a9-40fd-bc98-776588cc987d	775a27be-b2c3-4073-9117-e5562bdfca0f	keyboa
 6b4f0435-3591-47f5-9d31-54781f3cae7a	cc071945-2585-4603-978c-8a3b1fc0faef	keyboard	281	2	2026-12-12 16:41:08.333954+00	2026-12-12 17:05:24.015466+00
 6b4f0435-3591-47f5-9d31-54781f3cae7a	99192548-1363-43f5-896c-46e1c799ae10	keyboard	3160	3	2026-12-12 16:41:27.997026+00	2026-12-12 17:05:29.828543+00
 6b4f0435-3591-47f5-9d31-54781f3cae7a	750af5d8-28b4-4781-9031-40458a193a22	keyboard	2172	3	2026-12-12 17:05:35.627289+00	2026-12-12 17:05:35.627289+00
+215928c5-9268-4e42-9560-3426b3b63a41	fa1f01bc-71af-4121-bc84-39d0938e1778	keyboard	1207	1	2026-12-30 22:22:17.253539+00	2026-12-30 22:22:17.253539+00
+215928c5-9268-4e42-9560-3426b3b63a41	360d19e0-c3aa-4fa9-a5d6-69a9a1008ee4	keyboard	5810	1	2026-12-30 22:22:17.52608+00	2026-12-30 22:22:17.52608+00
+215928c5-9268-4e42-9560-3426b3b63a41	da5bee71-61a5-44cf-bec0-09ce8850bb19	keyboard	14414	1	2026-12-30 22:22:17.81455+00	2026-12-30 22:22:17.81455+00
+215928c5-9268-4e42-9560-3426b3b63a41	883d57b8-7c8c-4f05-8fa8-72d2c001ccf0	keyboard	11160	1	2026-12-30 22:22:18.103587+00	2026-12-30 22:22:18.103587+00
+215928c5-9268-4e42-9560-3426b3b63a41	cc071945-2585-4603-978c-8a3b1fc0faef	keyboard	2534	1	2026-12-30 22:22:18.443673+00	2026-12-30 22:22:18.443673+00
 6b4f0435-3591-47f5-9d31-54781f3cae7a	bf863096-53ad-4de5-b2b8-4e89b4089fcb	keyboard	772	6	2026-12-12 15:03:33.75234+00	2026-12-12 16:07:05.463153+00
 6b4f0435-3591-47f5-9d31-54781f3cae7a	775a27be-b2c3-4073-9117-e5562bdfca0f	keyboard	399	5	2026-12-12 16:07:08.755099+00	2026-12-12 16:07:08.755099+00
 6b4f0435-3591-47f5-9d31-54781f3cae7a	7e3e114a-8cfd-4fc1-9344-ada5076b1ac5	keyboard	1188	5	2026-12-12 16:07:12.917985+00	2026-12-12 16:07:12.917985+00
@@ -14771,13 +14832,13 @@ COPY "storage"."s3_multipart_uploads_parts" ("id", "upload_id", "size", "part_nu
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 723, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 729, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict C6NumfEhyQ6akR6kaiqQJdL9yHEN3PCFHnjFR5MRm2mJwpwE0BuPnuO1RdkRWxw
+-- \unrestrict WxnSxZqv9BWsWePpxZXVNU9HdbPNoOUG0I7rOLorapa6xPlbeC7LY0fxqB0QeJ1
 
 RESET ALL;
